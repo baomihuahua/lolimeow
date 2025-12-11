@@ -174,18 +174,67 @@ function initMobileUserPanel() {
 
 // 懒加载初始化
 function initLazyLoad() {
-    const lazyImages = document.querySelectorAll('img.lazy');  
-    const imageObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const img = entry.target;
-          img.src = img.dataset.src;
-          img.classList.remove('lazy');
-          observer.unobserve(img);
+    const lazyImages = document.querySelectorAll('img.lazy');
+    const loadImage = (img) => {
+      let ds = img.dataset && img.dataset.src ? img.dataset.src : '';
+      if (!ds) {
+        const attrs = ['original','lazy','lazySrc','srcLazy'];
+        for (let i=0;i<attrs.length;i++){ const k = 'data-'+attrs[i].replace(/[A-Z]/g, m => '-' + m.toLowerCase()); const v = img.getAttribute(k); if (v) { ds = v; break; } }
+        if (!ds && (img.getAttribute('src')||'').includes('/assets/images/loading.gif')) {
+          const a = img.closest('a');
+          const ah = a ? (a.getAttribute('data-src') || a.getAttribute('href') || '') : '';
+          if (/\.(?:jpe?g|png|webp|gif)(\?.*)?$/i.test(ah)) ds = ah;
         }
+      }
+      if (!ds) { img.classList.remove('lazy'); return; }
+      let base = ds, query = '';
+      const qm = base.match(/^(.*?)(\?.*)$/);
+      if (qm) { base = qm[1]; query = qm[2]; }
+      if (/\.gif$/i.test(base)) { base = base.replace(/-\d+x\d+(?=\.gif$)/i, ''); }
+      const fixed = base + (query || '');
+      if (img.hasAttribute('srcset')) img.removeAttribute('srcset');
+      if (img.hasAttribute('sizes')) img.removeAttribute('sizes');
+      const onLoad = () => { img.classList.remove('lazy'); img.removeEventListener('load', onLoad); };
+      const onError = () => { img.classList.remove('lazy'); img.removeAttribute('loading'); img.removeEventListener('error', onError); if (img.getAttribute('src') !== ds) img.setAttribute('src', ds); };
+      img.addEventListener('load', onLoad);
+      img.addEventListener('error', onError);
+      img.src = fixed;
+    };
+    const forceLoadAll = () => {
+      document.querySelectorAll('img.lazy').forEach(loadImage);
+    };
+    if ('IntersectionObserver' in window) {
+      const imageObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const img = entry.target;
+            loadImage(img);
+            observer.unobserve(img);
+          }
+        });
+      }, { rootMargin: '200px 0px', threshold: 0.01 });
+      lazyImages.forEach(img => imageObserver.observe(img));
+      const mo = new MutationObserver((mutations) => {
+        mutations.forEach(m => {
+          m.addedNodes && m.addedNodes.forEach(node => {
+            if (node.nodeType === 1 && node.querySelectorAll) {
+              node.querySelectorAll('img.lazy').forEach(img => imageObserver.observe(img));
+            }
+          });
+        });
       });
-    });
-    lazyImages.forEach(img => imageObserver.observe(img));
+      mo.observe(document.body, { childList: true, subtree: true });
+      setTimeout(forceLoadAll, 2000);
+      window.addEventListener('load', forceLoadAll, { once: true });
+      window.addEventListener('scroll', () => {
+        document.querySelectorAll('img.lazy').forEach(img => {
+          const rect = img.getBoundingClientRect();
+          if (rect.top < window.innerHeight + 300) loadImage(img);
+        });
+      });
+    } else {
+      lazyImages.forEach(loadImage);
+    }
   }
 
 // 加载延迟初始化
@@ -562,6 +611,9 @@ const ThemeSwitcher = (() => {
         document.querySelectorAll("[data-bs-theme-value]").forEach(button => {
             button.addEventListener("click", () => {
                 const theme = button.dataset.bsThemeValue;
+                const current = document.documentElement.getAttribute("data-bs-theme") || "light";
+                const nextEffective = theme === "auto" ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+                animateThemeToggle(button, current, nextEffective);
                 localStorage.setItem("theme", theme);
                 setTheme(theme);
                 updateActiveState(theme, true);
@@ -593,14 +645,22 @@ function initCodeCopy() {
         btnCopy.className = 'btn-copy';
         const copySpan = document.createElement('span');
         copySpan.className = 'single-copy copy';
-        copySpan.setAttribute('data-clipboard-target', `#copy${index}`);
         copySpan.setAttribute('title', '点击复制本段代码');
         copySpan.innerHTML = '<i class="fa fa-files-o"></i> 复制代码';
         btnCopy.appendChild(copySpan);
         pre.insertBefore(btnCopy, pre.firstChild);
-        const codeList = pre.querySelector('ol');
+        const codeList = pre.querySelector('ol.linenums');
         if (codeList) {
             codeList.id = `copy${index}`;
+            const lines = Array.from(codeList.querySelectorAll('li')).map(li => li.textContent.replace(/\u00A0/g, ''));
+            const text = lines.join('\n').replace(/^\s*\n|\n\s*$/g, '');
+            copySpan.setAttribute('data-clipboard-text', text);
+        } else {
+            const codeEl = pre.querySelector('code');
+            const raw = codeEl ? (codeEl.textContent || '') : (pre.textContent || '');
+            const btnText = btnCopy.textContent || '';
+            const text = raw.replace(btnText, '').replace(/\u00A0/g, '').replace(/^\s*\n|\n\s*$/g, '');
+            copySpan.setAttribute('data-clipboard-text', text);
         }
     });
     const clipboard = new ClipboardJS('.copy');
@@ -611,6 +671,9 @@ function initCodeCopy() {
         setTimeout(() => {
             trigger.innerHTML = '<i class="fa fa-files-o"></i> 复制代码';
         }, 3000);
+        if (window._copyBannerShow) {
+            try { window._copyBannerShow(); } catch(_) {}
+        }
     });
     clipboard.on('error', function(e) {
         console.error('Action:', e.action);
@@ -635,34 +698,118 @@ function initPreloader() {
 }
 
 function initRunningDays() {
-    const webstar = new Date(ajax_object.running_days);
-    const webnow = new Date();
-    const dotime = webnow.getTime() - webstar.getTime();
-    const donow = Math.floor(dotime / (1000 * 60 * 60 * 24));
-    const runningDaysElement = document.getElementById('running-days');
-    if (runningDaysElement) {
-        runningDaysElement.textContent = donow;
-    }
+    const start = new Date(ajax_object.running_days);
+    const daysEl = document.getElementById('runtime-days');
+    const hoursEl = document.getElementById('runtime-hours');
+    const minutesEl = document.getElementById('runtime-minutes');
+    const secondsEl = document.getElementById('runtime-seconds');
+    if (!daysEl || !hoursEl || !minutesEl || !secondsEl || !(start instanceof Date) || isNaN(start)) return;
+    const update = () => {
+        const now = new Date();
+        let diff = now.getTime() - start.getTime();
+        if (diff < 0) diff = 0;
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+        daysEl.textContent = days;
+        hoursEl.textContent = hours;
+        minutesEl.textContent = minutes;
+        secondsEl.textContent = seconds;
+    };
+    update();
+    setInterval(update, 1000);
+}
+
+function animateThemeToggle(btn, cur, nxt){
+    try{
+        var vw = window.innerWidth||document.documentElement.clientWidth;
+        var vh = window.innerHeight||document.documentElement.clientHeight;
+        var r = btn && btn.getBoundingClientRect ? btn.getBoundingClientRect() : { left: vw/2, top: 60, width: 0, height: 0 };
+        var cx = Math.round(r.left + r.width/2);
+        var cy = Math.round(r.top + r.height/2);
+        var dx = Math.max(cx, vw - cx);
+        var dy = Math.max(cy, vh - cy);
+        var radius = Math.ceil(Math.hypot(dx, dy));
+        var prevBg = (function(){
+            try{
+                var cs = window.getComputedStyle(document.body);
+                var bgFull = cs.getPropertyValue('background');
+                var bgImg = cs.getPropertyValue('background-image');
+                var bgCol = cs.getPropertyValue('background-color');
+                var val = String(bgFull||'').trim();
+                if (val) return val;
+                if (String(bgImg||'').trim() && String(bgCol||'').trim()) return String(bgImg).trim() + ', ' + String(bgCol).trim();
+                if (String(bgImg||'').trim()) return String(bgImg).trim();
+                if (String(bgCol||'').trim()) return String(bgCol).trim();
+            }catch(_){}
+            try{
+                var rs = window.getComputedStyle(document.documentElement);
+                var varBg = rs.getPropertyValue('--ish-bg');
+                if (varBg && String(varBg).trim()) return String(varBg).trim();
+            }catch(_){}
+            try{ var s2 = window.getComputedStyle(document.documentElement).backgroundColor; if (s2) return s2; }catch(_){}
+            return cur==='dark' ? 'rgb(18, 18, 18)' : 'rgb(255, 255, 255)';
+        })();
+        var overlay = document.createElement('div');
+        overlay.style.position = 'fixed';
+        overlay.style.left = '0';
+        overlay.style.top = '0';
+        overlay.style.right = '0';
+        overlay.style.bottom = '0';
+        overlay.style.zIndex = '-1';
+        overlay.style.pointerEvents = 'none';
+        overlay.style.background = prevBg;
+        overlay.style.willChange = 'clip-path';
+        overlay.style.clipPath = 'circle('+radius+'px at '+cx+'px '+cy+'px)';
+        overlay.style.transition = 'clip-path 520ms ease-in-out';
+        if (document.body.firstChild) { document.body.insertBefore(overlay, document.body.firstChild); } else { document.body.appendChild(overlay); }
+        requestAnimationFrame(function(){ overlay.style.clipPath = 'circle(0px at '+cx+'px '+cy+'px)'; });
+        var cleanup = function(){ overlay.removeEventListener('transitionend', cleanup); if (overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay); };
+        overlay.addEventListener('transitionend', cleanup);
+    }catch(_){}
 }
 
 // DOM加载完成后初始化
 document.addEventListener("DOMContentLoaded", () => {
-    initPreloader();
-    initSearchBox();
-    initLazyLoad();
-    initMobileUserPanel();
-    initBannerImage();
-    initStickyHeader();
-    initTableOfContents();
-    initTagColors();
-    initHitokoto();
-    initPostLikes(); 
-    initReward(); 
-    initPostFavorites(); 
-    ThemeSwitcher.init(); 
-    initPrettyPrint();
-    initCodeCopy();
-    initRunningDays();
+    const run = fn => { try { fn(); } catch(_) {} };
+    run(initPreloader);
+    run(initSearchBox);
+    run(initLazyLoad);
+    run(initMobileUserPanel);
+    run(initBannerImage);
+    run(initStickyHeader);
+    run(initTableOfContents);
+    run(initTagColors);
+    run(initHitokoto);
+    run(initPostLikes);
+    run(initReward);
+    run(initPostFavorites);
+    run(ThemeSwitcher.init);
+    run(initPrettyPrint);
+    run(initCodeCopy);
+    run(initRunningDays);
+    (function initGifFix(){
+        try{
+            const imgs = document.querySelectorAll('.single-content img');
+            imgs.forEach(img => {
+                const ds = img.dataset && img.dataset.src ? img.dataset.src : '';
+                const src = img.getAttribute('src') || '';
+                const target = (ds && /\.gif(\?.*)?$/i.test(ds)) ? ds : src;
+                if (!target || !/\.gif(\?.*)?$/i.test(target)) return;
+                let base = target; let query = '';
+                const qm = base.match(/^(.*?)(\?.*)$/);
+                if (qm) { base = qm[1]; query = qm[2]; }
+                base = base.replace(/-\d+x\d+(?=\.gif$)/i, '');
+                const fixed = base + query;
+                if (img.hasAttribute('srcset')) img.removeAttribute('srcset');
+                if (img.hasAttribute('sizes')) img.removeAttribute('sizes');
+                if (img.classList.contains('lazy')) img.classList.remove('lazy');
+                if (img.getAttribute('loading') === 'lazy') img.removeAttribute('loading');
+                if (img.getAttribute('src') !== fixed) img.setAttribute('src', fixed);
+            });
+        }catch(_){}
+    })();
     Fancybox.bind("[data-fancybox]", {});
     document.querySelectorAll('.switch-account-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -673,6 +820,28 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     });
-    
+    (function initCopyNoticeBanner(){
+        let banner = document.querySelector('.copy-banner');
+        if (!banner) {
+            banner = document.createElement('div');
+            banner.className = 'copy-banner';
+            banner.innerHTML = '<i class="fa fa-copy"></i> 您拷贝了本站内容，记得注释来源哦~(￣y▽,￣)╭ 👍🏻';
+            document.body.appendChild(banner);
+        }
+        let timer = null;
+        const show = function(){
+            if (timer) { try { clearTimeout(timer); } catch(_) {} }
+            banner.classList.remove('mask-run');
+            void banner.offsetWidth;
+            banner.classList.add('mask-run');
+            banner.classList.add('show');
+            timer = setTimeout(function(){
+                banner.classList.remove('show');
+                banner.classList.remove('mask-run');
+            }, 1500);
+        };
+        window._copyBannerShow = show;
+        document.addEventListener('copy', show);
+    })();
 });
 

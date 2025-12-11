@@ -9,9 +9,16 @@ if(!defined('ABSPATH')){echo'Look your sister';exit;}
         <div class="<?php echo boxmoe_layout_setting(); ?> blog-post">
         <?php while ( have_posts() ) : the_post(); ?>
           <article class="post-list list-one row <?php echo boxmoe_border_setting(); ?>">
+            <?php if ( post_password_required() ) : ?>
+            <span class="post-protected-badge">密码保护</span>
+            <?php elseif ( get_post_status() === 'private' ) : ?>
+            <span class="post-private-badge">私密文章</span>
+            <?php elseif ( is_sticky() ) : ?>
+            <span class="post-sticky-badge">置顶</span>
+            <?php endif; ?>
             <div class="post-list-img">
               <figure class="mb-4 mb-lg-0 zoom-img">
-                <a <?php echo boxmoe_article_new_window(); ?> href="<?php echo get_the_permalink(); ?>" title="<?php echo get_the_title().get_the_subtitle(false).boxmoe_title_link().get_bloginfo('name')?>">
+                <a <?php echo boxmoe_article_new_window(); ?> rel="noopener noreferrer" href="<?php echo get_the_permalink(); ?>" title="<?php echo get_the_title().get_the_subtitle(false).boxmoe_title_link().get_bloginfo('name')?>">
                   <img src="<?php boxmoe_lazy_load_images(); ?>" data-src="<?php echo boxmoe_article_thumbnail_src(); ?>?id<?php echo get_the_ID(); ?>" alt="<?php the_title(); ?>" class="img-fluid rounded-3 lazy"></a>
               </figure>
 
@@ -31,7 +38,7 @@ if(!defined('ABSPATH')){echo'Look your sister';exit;}
               </div>
               <div class="mt-2 mb-2">
                 <h3 class="post-title h4">
-                  <a href="<?php echo get_the_permalink(); ?>" title="<?php echo get_the_title().get_the_subtitle(false).boxmoe_title_link().get_bloginfo('name')?>" class="text-reset"><?php echo get_the_title(); ?></a></h3>
+                  <a <?php echo boxmoe_article_new_window(); ?> rel="noopener noreferrer" href="<?php echo get_the_permalink(); ?>" title="<?php echo get_the_title().get_the_subtitle(false).boxmoe_title_link().get_bloginfo('name')?>" class="text-reset"><?php echo get_the_title(); ?></a></h3>
                 <p class="post-content"><?php echo _get_excerpt(); ?></p></div>
               <div class="post-meta align-items-center">
                 <div class="post-list-avatar">

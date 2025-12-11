@@ -105,19 +105,19 @@ if (is_user_logged_in()){
                     <li>
                         <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light" aria-pressed="false">
                             <i class="fa fa-sun-o"></i>
-                            <span class="ms-2">Light</span>
+                            <span class="ms-2">亮色</span>
                         </button>
                     </li>
                     <li>
                         <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark" aria-pressed="false">
                             <i class="fa fa-moon-o"></i>
-                            <span class="ms-2">Dark</span>
+                            <span class="ms-2">暗色</span>
                         </button>
                     </li>
                     <li>
                         <button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="auto" aria-pressed="true">
                             <i class="fa fa-adjust"></i>
-                            <span class="ms-2">Auto</span>
+                            <span class="ms-2">跟随系统</span>
                         </button>
                     </li>
                 </ul>

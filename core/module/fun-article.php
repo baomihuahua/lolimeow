@@ -12,7 +12,7 @@ if(!defined('ABSPATH')){
 
 // 文章新窗口打开开关--------------------------boxmoe.com--------------------------
 function boxmoe_article_new_window() {
-    return get_boxmoe('boxmoe_article_new_window_switch')?'target="_blank"':'';
+    return get_boxmoe('boxmoe_article_new_window_switch', true) ? 'target="_blank"' : '';
 }
 
 // 开启所有文章形式支持--------------------------boxmoe.com--------------------------
@@ -107,12 +107,16 @@ add_filter( 'excerpt_length', 'custom_excerpt_length');
 
 //文章、评论内容缩短--------------------------boxmoe.com--------------------------
 function _get_excerpt($limit = 60, $after = '...') { 
-	$excerpt = get_the_excerpt();
-	if (mb_strlen($excerpt) > $limit) {
-		return _str_cut(strip_tags($excerpt), 0, $limit, $after);
-	} else {
-		return $excerpt;
-	}
+    if ( post_password_required() ) {
+        $fallback = '无法提供摘要。这是一篇受保护的文章。';
+        $text = get_boxmoe('boxmoe_article_password_excerpt_text', $fallback);
+        return $text;
+    }
+    $excerpt = get_the_excerpt();
+    if (mb_strlen($excerpt) > $limit) {
+        return _str_cut(strip_tags($excerpt), 0, $limit, $after);
+    }
+    return $excerpt;
 }
 
 // 表格替换--------------------------boxmoe.com--------------------------
@@ -196,6 +200,69 @@ function boxmoe_lazy_content_load_images($content) {
 }
 if(!is_admin()){
     add_filter('the_content', 'boxmoe_lazy_content_load_images', 99);
+}
+
+function boxmoe_disable_lazy_for_gifs($content) {
+    $content = preg_replace_callback('/<img[^>]*>/i', function($imgTag) {
+        $tag = $imgTag[0];
+        if (strpos($tag, 'data-src') === false) return $tag;
+        if (!preg_match('/data-src=([\'\"])([^\'\"]+)\1/i', $tag, $m)) return $tag;
+        $dataSrc = $m[2];
+        if (!preg_match('/\.gif(\?.*)?$/i', $dataSrc)) return $tag;
+        $base = $dataSrc;
+        $query = '';
+        if (preg_match('/^(.*?)(\?.*)$/', $dataSrc, $qm)) { $base = $qm[1]; $query = $qm[2]; }
+        $base = preg_replace('/-\d+x\d+(?=\.gif$)/i', '', $base);
+        $dataSrc = $base . $query;
+        $updated = $tag;
+        $updated = preg_replace_callback('/\sclass=([\'\"])([^\'\"]*)\blazy\b([^\'\"]*)\1/i', function($cm){
+            $cls = trim(preg_replace('/\blazy\b/i', '', $cm[2].$cm[3]));
+            return $cls ? ' class="'.$cls.'"' : '';
+        }, $updated);
+        $updated = preg_replace('/\sloading=([\'\"])lazy\1/i', '', $updated);
+        $updated = preg_replace('/\ssrcset=([\'\"])([^\'\"]+)\1/i', '', $updated);
+        $updated = preg_replace('/\ssizes=([\'\"])([^\'\"]+)\1/i', '', $updated);
+        $updated = preg_replace('/\sdata-src=([\'\"])([^\'\"]+)\1/i', '', $updated);
+        if (preg_match('/\ssrc=([\'\"])([^\'\"]+)\1/i', $updated)) {
+            $updated = preg_replace('/\ssrc=([\'\"])([^\'\"]+)\1/i', ' src="'.$dataSrc.'"', $updated);
+        } else {
+            $updated = preg_replace('/^<img/i', '<img src="'.$dataSrc.'"', $updated);
+        }
+        return $updated;
+    }, $content);
+    return $content;
+}
+if(!is_admin()){
+    add_filter('the_content', 'boxmoe_disable_lazy_for_gifs', 100);
+}
+
+function boxmoe_disable_lazy_for_images($content) {
+    $content = preg_replace_callback('/<img[^>]*>/i', function($imgTag) {
+        $tag = $imgTag[0];
+        if (strpos($tag, 'data-src') === false) return $tag;
+        if (!preg_match('/data-src=([\'\"])([^\'\"]+)\1/i', $tag, $m)) return $tag;
+        $dataSrc = $m[2];
+        if (preg_match('/\.gif(\?.*)?$/i', $dataSrc)) return $tag;
+        $updated = $tag;
+        $updated = preg_replace_callback('/\sclass=([\'\"])([^\'\"]*)\blazy\b([^\'\"]*)\1/i', function($cm){
+            $cls = trim(preg_replace('/\blazy\b/i', '', $cm[2].$cm[3]));
+            return $cls ? ' class="'.$cls.'"' : '';
+        }, $updated);
+        $updated = preg_replace('/\sloading=(["\'])lazy\1/i', '', $updated);
+        $updated = preg_replace('/\ssrcset=([\'\"])([^\'\"]+)\1/i', '', $updated);
+        $updated = preg_replace('/\ssizes=([\'\"])([^\'\"]+)\1/i', '', $updated);
+        $updated = preg_replace('/\sdata-src=([\'\"])([^\'\"]+)\1/i', '', $updated);
+        if (preg_match('/\ssrc=([\'\"])([^\'\"]+)\1/i', $updated)) {
+            $updated = preg_replace('/\ssrc=([\'\"])([^\'\"]+)\1/i', ' src="'.$dataSrc.'"', $updated);
+        } else {
+            $updated = preg_replace('/^<img/i', '<img src="'.$dataSrc.'"', $updated);
+        }
+        return $updated;
+    }, $content);
+    return $content;
+}
+if(!is_admin()){
+    add_filter('the_content', 'boxmoe_disable_lazy_for_images', 101);
 }
 
 // fancybox--------------------------boxmoe.com--------------------------

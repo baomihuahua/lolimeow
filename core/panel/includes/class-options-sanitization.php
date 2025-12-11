@@ -288,6 +288,27 @@ function of_sanitize_typography( $input, $option ) {
 }
 add_filter( 'of_sanitize_typography', 'of_sanitize_typography', 10, 2 );
 
+function of_sanitize_fonts_table( $input, $option ) {
+    $output = array();
+    if ( is_array( $input ) ) {
+        foreach ( $input as $row ) {
+            $name = isset($row['name']) ? sanitize_text_field($row['name']) : '';
+            $woff2 = isset($row['woff2']) ? esc_url_raw($row['woff2']) : '';
+            $url = isset($row['url']) ? esc_url_raw($row['url']) : '';
+            if ($woff2 && $url) { $url = ''; }
+            if ( $name && ($woff2 || $url) ) {
+                $output[] = array(
+                    'name' => $name,
+                    'woff2' => $woff2,
+                    'url' => $url,
+                );
+            }
+        }
+    }
+    return $output;
+}
+add_filter( 'of_sanitize_fonts_table', 'of_sanitize_fonts_table', 10, 2 );
+
 /**
  * Sanitization for font size
  */

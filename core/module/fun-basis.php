@@ -55,6 +55,15 @@ function boxmoe_favicon(){
     }
 }
 
+function boxmoe_filter_site_icon_url($url, $size, $blog_id){
+    $src = get_boxmoe('boxmoe_favicon_src');
+    if($src){
+        return $src;
+    }
+    return boxmoe_theme_url().'/assets/images/favicon.ico';
+}
+add_filter('get_site_icon_url', 'boxmoe_filter_site_icon_url', 10, 3);
+
 // LOGO--------------------------boxmoe.com--------------------------
 function boxmoe_logo(){
     $src= get_boxmoe('boxmoe_logo_src');    
@@ -127,6 +136,7 @@ function boxmoe_banner_hitokoto(){
 function boxmoe_load_assets_header(){ 
     wp_enqueue_style('theme-style', boxmoe_theme_url() . '/assets/css/theme.min.css', array(), THEME_VERSION);
     wp_enqueue_style('boxmoe-style', boxmoe_theme_url() . '/assets/css/style.css', array(), THEME_VERSION);
+    wp_enqueue_style('image-viewer-style', boxmoe_theme_url() . '/assets/css/image-viewer.css', array(), THEME_VERSION);
     if(get_boxmoe('boxmoe_jquery_switch')){
         wp_enqueue_script('jquery-script', boxmoe_theme_url() . '/assets/js/jquery.min.js', array(), THEME_VERSION, true);
     }
@@ -134,6 +144,7 @@ function boxmoe_load_assets_header(){
     wp_enqueue_script('theme-lib-script', boxmoe_theme_url() . '/assets/js/lib.min.js', array(), THEME_VERSION, true);
     wp_enqueue_script('comments-script', boxmoe_theme_url() . '/assets/js/comments.js', array(), THEME_VERSION, true);
     wp_enqueue_script('boxmoe-script', boxmoe_theme_url() . '/assets/js/boxmoe.js', array(), THEME_VERSION, true);
+    wp_enqueue_script('image-viewer-script', boxmoe_theme_url() . '/assets/js/image-viewer.js', array(), THEME_VERSION, true);
     if(get_boxmoe('boxmoe_sakura_switch')){
         wp_enqueue_script('sakura-script', boxmoe_theme_url() . '/assets/js/sakura.js', array(), THEME_VERSION, true);
     }
@@ -211,8 +222,15 @@ function boxmoe_load_assets_footer(){?>
           <div class="col-lg-12 text-center mt-3 copyright">
           <span>Copyright © <?php echo date('Y'); ?> <a href="<?php echo home_url(); ?>"><?php echo get_bloginfo('name'); ?></a> <?php echo get_boxmoe('boxmoe_footer_info','Powered by WordPress'); ?> </span>
           <span>Theme by <a href="https://www.boxmoe.com" target="_blank">Boxmoe</a></span>
-          <?php if(get_boxmoe('boxmoe_footer_running_days_switch')): ?> 
-          <?php echo get_boxmoe('boxmoe_footer_running_days_prefix','本站已稳定运行了'); ?><span id="running-days" style="display:inline-block;">0</span><?php echo get_boxmoe('boxmoe_footer_running_days_suffix','天'); ?>
+          <?php if(get_boxmoe('boxmoe_footer_running_days_switch')): ?>
+          <span class="runtime-line">
+            <i class="fa fa-clock-o runtime-icon"></i>
+            <span class="runtime-prefix"><?php echo get_boxmoe('boxmoe_footer_running_days_prefix','本站已在地球上苟活了'); ?></span>
+            <span id="runtime-days" class="runtime-num runtime-days">0</span> 天
+            <span id="runtime-hours" class="runtime-num runtime-hours">0</span> 时
+            <span id="runtime-minutes" class="runtime-num runtime-minutes">0</span> 分
+            <span id="runtime-seconds" class="runtime-num runtime-seconds">0</span> 秒
+          </span>
           <?php endif; ?>
           <?php if(get_boxmoe('boxmoe_footer_dataquery_switch')): ?>
           <span><?php echo get_num_queries(); ?> queries in <?php echo timer_stop(0,3); ?> s</span>
@@ -329,4 +347,10 @@ add_filter('pre_get_posts', 'boxmoe_search_exclude_pages');
 // 开启友情链接--------------------------boxmoe.com--------------------------
 add_filter( 'pre_option_link_manager_enabled', '__return_true' );
 
+function boxmoe_allow_woff_uploads($mimes){
+    $mimes['woff'] = 'font/woff';
+    $mimes['woff2'] = 'font/woff2';
+    return $mimes;
+}
+add_filter('upload_mimes','boxmoe_allow_woff_uploads');
 

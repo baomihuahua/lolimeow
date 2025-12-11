@@ -19,7 +19,7 @@ $options[] = array(
         'name' => __('文章新窗口打开开关', 'ui_boxmoe_com'),
         'id' => 'boxmoe_article_new_window_switch',
         'type' => "checkbox",
-        'std' => false,
+        'std' => true,
         'desc' => __('若开启则文章新窗口打开', 'ui_boxmoe_com'),
         );
     $options[] = array(
@@ -80,6 +80,13 @@ $options[] = array(
 		    'multi' => __('页码  1 2 3 ', 'ui_boxmoe_com'),
             //'loadmore' => __('点击加载更多(未使用)', 'ui_boxmoe_com'),
 	    ));
+    $options[] = array(
+        'name' => __('密码保护文章摘要文案', 'ui_boxmoe_com'),
+        'id' => 'boxmoe_article_password_excerpt_text',
+        'type' => 'text',
+        'std' => '无法提供摘要。这是一篇受保护的文章。',
+        'desc' => __('用于受密码保护的文章在列表中的摘要说明', 'ui_boxmoe_com'),
+    );
     $options[] = array(    
         'group' => 'start',
         'group_title' => '文章打赏&点赞设置',
@@ -111,4 +118,3 @@ $options[] = array(
         'std' => '',
         'desc' => __('打赏二维码-支付宝二维码地址', 'ui_boxmoe_com'),
         );
-

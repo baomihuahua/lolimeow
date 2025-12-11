@@ -45,6 +45,8 @@ require_once get_template_directory() . '/core/panel/settings/set-banner.php';
 require_once get_template_directory() . '/core/panel/settings/set-seo.php';
 //文章设置-----------------------------------------------------------
 require_once get_template_directory() . '/core/panel/settings/set-artice.php';
+//页面标语设置-----------------------------------------------------------
+require_once get_template_directory() . '/core/panel/settings/set-slogan.php';
 //评论设置-----------------------------------------------------------
 require_once get_template_directory() . '/core/panel/settings/set-comment.php';  
 //用户设置-----------------------------------------------------------
@@ -53,6 +55,8 @@ require_once get_template_directory() . '/core/panel/settings/set-user.php';
 require_once get_template_directory() . '/core/panel/settings/set-social.php';
 //静态加速-----------------------------------------------------------
 require_once get_template_directory() . '/core/panel/settings/set-assets.php';
+//字体设置-----------------------------------------------------------
+require_once get_template_directory() . '/core/panel/settings/set-fonts.php';
 //系统优化-----------------------------------------------------------
 require_once get_template_directory() . '/core/panel/settings/set-optimize.php';
 //消息通知-----------------------------------------------------------

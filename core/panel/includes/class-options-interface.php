@@ -97,9 +97,14 @@ class Options_Framework_Interface {
 				if ($group_opened) {
 				$output .= '<div class="boxmoe_group_opened">' . "\n";
 				}		
-				if ( isset( $value['name'] ) ) {
-					$output .= '<h4 class="heading"><span class="dashicons dashicons-shortcode"></span> ' . esc_html( $value['name'] ) . '</h4>' . "\n";
-				}
+                if ( isset( $value['name'] ) ) {
+                    $heading = '<h4 class="heading"><span class="dashicons dashicons-shortcode"></span> ' . esc_html( $value['name'] );
+                    if ( isset($value['type']) && $value['type'] === 'fonts_table' ) {
+                        $heading .= ' <button type="button" id="boxmoe-fonts-add-btn" class="btn-pill btn-blue fonts-add-btn">新增</button>';
+                    }
+                    $heading .= '</h4>' . "\n";
+                    $output .= $heading;
+                }
 				if ( $value['type'] != 'editor' ) {
 					$output .= '<div class="option">' . "\n" . '<div id="'.$value['id'].'-controls" class="controls">' . "\n";
 				}
@@ -426,9 +431,14 @@ class Options_Framework_Interface {
 				$class = '';
 				$class = ! empty( $value['id'] ) ? $value['id'] : $value['name'];
 				$class = preg_replace('/[^a-zA-Z0-9._\-]/', '', strtolower($class) );
-				$output .= '<div id="options-group-' . $counter . '" class="group ' . $class . '">';
-				$output .= '<div class="boxmoe_tab_header"><span class="dashicons dashicons-wordpress"></span> ' . esc_html( $value['name'] ) . '</div>' . "\n";
-				break;
+                $output .= '<div id="options-group-' . $counter . '" class="group ' . $class . '">';
+                $header  = '<div class="boxmoe_tab_header"><span class="dashicons dashicons-wordpress"></span> ' . esc_html( $value['name'] );
+                if ( isset($value['name']) && $value['name'] === '页面标语设置' ) {
+                    $header .= ' <input type="button" id="of-reset-slogan-btn" class="button-secondary" name="reset_slogan" value="' . esc_attr__( '重置标语', 'textdomain' ) . '" />';
+                }
+                $header .= '</div>' . "\n";
+                $output .= $header;
+                break;
 			}
 
 			if ( ( $value['type'] != "heading" ) && ( $value['type'] != "info" ) ) {

@@ -21,6 +21,7 @@ add_filter('optionsframework_menu', 'boxmoe_options_menu_filter');
 function enable_more_buttons($buttons)
 {
 	$buttons[] = 'boxmoe_emoji';
+	$buttons[] = 'boxmoe_clearformat';
 	$buttons[] = 'hr';
 	$buttons[] = 'del';
 	$buttons[] = 'sub';
@@ -42,6 +43,12 @@ function add_boxmoe_emoji_button($plugins) {
 	return $plugins;
 }
 add_filter('mce_external_plugins', 'add_boxmoe_emoji_button');
+function add_boxmoe_clearformat_button($plugins) {
+    $plugins['boxmoe_clearformat'] = get_template_directory_uri() . '/assets/js/tinymce-clear-format.js';
+    $plugins['boxmoe_precode_paste'] = get_template_directory_uri() . '/assets/js/tinymce-precode-paste.js';
+    return $plugins;
+}
+add_filter('mce_external_plugins', 'add_boxmoe_clearformat_button');
 function boxmoe_tinymce_emoji($init) {
 	$emoji_list = array(
 		'😀' => '笑脸',
@@ -195,3 +202,158 @@ echo '<style type="text/css">
 </style>';   
 }  
 add_action('login_head', 'customize_login_logo'); 	
+
+function boxmoe_admin_favicon(){
+    $src = get_boxmoe('boxmoe_favicon_src');
+    if(!$src){
+        $src = boxmoe_theme_url().'/assets/images/favicon.ico';
+    }
+    echo '<link rel="icon" href="'.esc_url($src).'" type="image/x-icon">';
+}
+add_action('admin_head', 'boxmoe_admin_favicon', 1);
+add_action('login_head', 'boxmoe_admin_favicon', 1);
+
+function boxmoe_admin_logo_sync_favicon(){
+    $src = get_boxmoe('boxmoe_favicon_src');
+    if(!$src){
+        $src = boxmoe_theme_url().'/assets/images/favicon.ico';
+    }
+    echo '<style>#wpadminbar #wp-admin-bar-wp-logo > .ab-item .ab-icon:before{content:"" !important}#wpadminbar #wp-admin-bar-wp-logo > .ab-item .ab-icon{background-image:url(' . esc_url($src) . ') !important;background-size:contain !important;background-repeat:no-repeat !important;width:20px !important;height:20px !important;top:2px !important}</style>';
+}
+add_action('admin_head', 'boxmoe_admin_logo_sync_favicon', 11);
+
+function boxmoe_admin_scrollbar_style(){
+    echo '<style>
+    *::-webkit-scrollbar{height:10px;width:10px}
+    *::-webkit-scrollbar-track{border-radius:5px;background-color:#DFE9EB}
+    *::-webkit-scrollbar-thumb{border-radius:10px;background:linear-gradient(180deg,#F472B6,#FB923C,#22D3EE);background-clip:padding-box;border:2px solid transparent}
+    *{scrollbar-color:#F472B6 #DFE9EB;scrollbar-width:auto}
+    @media (prefers-color-scheme: dark){
+      *::-webkit-scrollbar-track{background-color:#2b2b2b}
+      *::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#7C3AED,#60A5FA,#F472B6);background-clip:padding-box;border:2px solid transparent}
+      *{scrollbar-color:#7C3AED #2b2b2b}
+    }
+    </style>';
+}
+add_action('admin_head', 'boxmoe_admin_scrollbar_style', 20);
+add_action('login_head', 'boxmoe_admin_scrollbar_style', 20);
+
+// 👤 后台个人资料自定义头像字段
+function boxmoe_admin_user_avatar_field($user) {
+    wp_nonce_field('boxmoe_admin_avatar_nonce', 'boxmoe_admin_avatar_nonce_field'); // ⬅️ 保存时校验安全性
+    $current = get_user_meta($user->ID, 'user_avatar', true); // ⬅️ 当前已设置的自定义头像地址
+    $preview = $current ? esc_url($current) : esc_url(boxmoe_get_avatar_url($user->ID, 96)); // ⬅️ 优先自定义头像，否则使用统一策略的头像
+    $default = esc_url(boxmoe_default_avatar_url()); // ⬅️ 主题默认头像地址
+    echo '<h2>自定义头像</h2>';
+    echo '<table class="form-table"><tr><th><label for="boxmoe_user_avatar">头像</label></th><td>';
+    echo '<img id="boxmoe-user-avatar-preview" src="' . $preview . '" data-default="' . $default . '" class="avatar" alt="avatar" style="width:96px;height:96px;border-radius:50%;object-fit:cover;" />'; // ⬅️ 头像预览
+    echo '<input type="hidden" name="boxmoe_user_avatar" id="boxmoe-user-avatar" value="' . esc_attr($current) . '" />'; // ⬅️ 隐藏字段保存 URL
+    echo '<p class="description">支持媒体库选择或上传图片，建议正方形 96×96 以上</p>';
+    echo '<p><button type="button" class="button" id="boxmoe-upload-avatar">选择或上传头像</button> '; // ⬅️ 打开媒体库选择
+    echo '<button type="button" class="button" id="boxmoe-remove-avatar">移除自定义头像</button> ';
+    echo '<button type="button" class="button" id="boxmoe-reset-avatar">重置为默认头像</button></p>'; // ⬅️ 设置为主题默认头像
+    echo '</td></tr></table>';
+
+    echo '<script>jQuery(function($){
+        var frame;
+        $("#boxmoe-upload-avatar").on("click", function(e){
+            e.preventDefault();
+            if(frame){ frame.open(); return; }
+            frame = wp.media({ title: "选择或上传头像", button: { text: "使用此图片" }, multiple: false });
+            frame.on("select", function(){
+                var attachment = frame.state().get("selection").first().toJSON();
+                $("#boxmoe-user-avatar").val(attachment.url); // ⬅️ 写入选中图片 URL
+                $("#boxmoe-user-avatar-preview").attr("src", attachment.url); // ⬅️ 更新预览
+            });
+            frame.open();
+        });
+        $("#boxmoe-remove-avatar").on("click", function(){
+            $("#boxmoe-user-avatar").val(""); // ⬅️ 清空自定义头像 URL
+            var fallback = $("#boxmoe-user-avatar-preview").data("default");
+            $("#boxmoe-user-avatar-preview").attr("src", fallback); // ⬅️ 恢复为默认预览
+        });
+        $("#boxmoe-reset-avatar").on("click", function(){
+            var def = $("#boxmoe-user-avatar-preview").data("default");
+            $("#boxmoe-user-avatar").val(def); // ⬅️ 直接设置为主题默认头像 URL
+            $("#boxmoe-user-avatar-preview").attr("src", def); // ⬅️ 预览更新为默认
+        });
+    });</script>'; // ⬅️ 绑定媒体选择与移除逻辑
+}
+add_action('show_user_profile', 'boxmoe_admin_user_avatar_field'); // ⬅️ 自己的资料页显示
+add_action('edit_user_profile', 'boxmoe_admin_user_avatar_field'); // ⬅️ 管理员编辑其他用户时显示
+
+// 🛡️ 后台个人资料保存自定义头像
+function boxmoe_admin_user_avatar_save($user_id){
+    if (!current_user_can('edit_user', $user_id)) { return; } // ⬅️ 权限校验
+    if (!isset($_POST['boxmoe_admin_avatar_nonce_field']) || !wp_verify_nonce($_POST['boxmoe_admin_avatar_nonce_field'], 'boxmoe_admin_avatar_nonce')) { return; } // ⬅️ nonce 校验
+    $url = isset($_POST['boxmoe_user_avatar']) ? esc_url_raw($_POST['boxmoe_user_avatar']) : '';
+    if ($url) {
+        update_user_meta($user_id, 'user_avatar', $url); // ⬅️ 保存自定义头像 URL
+    } else {
+        delete_user_meta($user_id, 'user_avatar'); // ⬅️ 清除自定义头像，前端将回落到本地默认头像/QQ 头像
+    }
+}
+add_action('personal_options_update', 'boxmoe_admin_user_avatar_save'); // ⬅️ 保存自己的资料
+add_action('edit_user_profile_update', 'boxmoe_admin_user_avatar_save'); // ⬅️ 管理员保存他人资料
+
+// 🔗 后台加载媒体库脚本
+function boxmoe_admin_profile_enqueue($hook){
+    if ($hook === 'profile.php' || $hook === 'user-edit.php') {
+        wp_enqueue_media(); // ⬅️ 加载 WP 媒体库
+    }
+}
+add_action('admin_enqueue_scripts', 'boxmoe_admin_profile_enqueue');
+
+function boxmoe_admin_flat_rounded_enqueue($hook){
+    wp_enqueue_style('lolimeow-admin-flat-rounded', get_template_directory_uri() . '/assets/css/admin-flat-rounded.css', array(), '1.0');
+}
+add_action('admin_enqueue_scripts', 'boxmoe_admin_flat_rounded_enqueue');
+
+function boxmoe_admin_view_links_newtab_enqueue($hook){
+    wp_enqueue_script('boxmoe-admin-view-newtab', get_template_directory_uri() . '/assets/js/admin-view-newtab.js', array(), THEME_VERSION, true);
+}
+add_action('admin_enqueue_scripts', 'boxmoe_admin_view_links_newtab_enqueue');
+function boxmoe_admin_clear_format_scripts($hook){
+	if ($hook === 'post.php' || $hook === 'post-new.php') {
+		wp_enqueue_script('boxmoe-clear-format-quicktags', get_template_directory_uri() . '/assets/js/clear-format-quicktags.js', array('quicktags'), THEME_VERSION, true);
+	}
+}
+add_action('admin_enqueue_scripts', 'boxmoe_admin_clear_format_scripts');
+
+function boxmoe_adminbar_viewsite_newtab($wp_admin_bar){
+    $node = $wp_admin_bar->get_node('view-site');
+    if ($node) {
+        $node->meta['target'] = '_blank';
+        $node->meta['rel'] = 'noopener noreferrer';
+        $wp_admin_bar->add_node($node);
+    }
+    $site = $wp_admin_bar->get_node('site-name');
+    if ($site) {
+        $site->meta['target'] = '_blank';
+        $site->meta['rel'] = 'noopener noreferrer';
+        $wp_admin_bar->add_node($site);
+    }
+}
+add_action('admin_bar_menu', 'boxmoe_adminbar_viewsite_newtab', 100);
+
+function boxmoe_adminbar_wp_logo_to_favicon($wp_admin_bar){
+    $src = get_boxmoe('boxmoe_favicon_src');
+    if(!$src){
+        $src = boxmoe_theme_url().'/assets/images/favicon.ico';
+    }
+    $logo = $wp_admin_bar->get_node('wp-logo');
+    if($logo){
+        $logo->title = '<img src="'.esc_url($src).'" alt="favicon" style="width:20px;height:20px;display:inline-block;vertical-align:middle;border-radius:3px;" />';
+        $wp_admin_bar->add_node($logo);
+    }
+}
+add_action('admin_bar_menu', 'boxmoe_adminbar_wp_logo_to_favicon', 50);
+function boxmoe_adminbar_new_post_newtab($wp_admin_bar){
+    $node = $wp_admin_bar->get_node('new-post');
+    if ($node) {
+        $node->meta['target'] = '_blank';
+        $node->meta['rel'] = 'noopener noreferrer';
+        $wp_admin_bar->add_node($node);
+    }
+}
+add_action('admin_bar_menu', 'boxmoe_adminbar_new_post_newtab', 100);

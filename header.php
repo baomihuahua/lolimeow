@@ -147,9 +147,9 @@ if(!defined('ABSPATH')){echo'Look your sister';exit;}?>
               <?php endif; ?>
               <div class="lighting d-lg-none ">
             <ul>
-              <li data-bs-theme-value="light" aria-pressed="false" class="active">Light</li>
-              <li data-bs-theme-value="dark" aria-pressed="false">Dark</li>
-              <li data-bs-theme-value="auto" aria-pressed="true">Auto</li>
+              <li data-bs-theme-value="light" aria-pressed="false" class="active">亮色</li>
+              <li data-bs-theme-value="dark" aria-pressed="false">暗色</li>
+              <li data-bs-theme-value="auto" aria-pressed="true">跟随系统</li>
             </ul>
           </div>
             <div class="offcanvas-body pt-0 align-items-center">
@@ -177,19 +177,19 @@ if(!defined('ABSPATH')){echo'Look your sister';exit;}?>
                     <li>
                         <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light" aria-pressed="false">
                             <i class="fa fa-sun-o"></i>
-                            <span class="ms-2">Light</span>
+                            <span class="ms-2">亮色</span>
                         </button>
                     </li>
                     <li>
                         <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark" aria-pressed="false">
                             <i class="fa fa-moon-o"></i>
-                            <span class="ms-2">Dark</span>
+                            <span class="ms-2">暗色</span>
                         </button>
                     </li>
                     <li>
                         <button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="auto" aria-pressed="true">
                             <i class="fa fa-adjust"></i>
-                            <span class="ms-2">Auto</span>
+                            <span class="ms-2">跟随系统</span>
                         </button>
                     </li>
                 </ul>
@@ -273,33 +273,33 @@ if(!defined('ABSPATH')){echo'Look your sister';exit;}?>
           <i class="fa fa-home"></i>
           <?php 
           if(is_home()) {
-              echo 'HOME';
+              echo get_boxmoe('boxmoe_slogan_home_text') ?: 'HOME';
           } elseif(is_category()) {
-              echo 'CATEGORY';
+              echo get_boxmoe('boxmoe_slogan_category_text') ?: 'CATEGORY';
           } elseif(is_tag()) {
-              echo 'TAG';
+              echo get_boxmoe('boxmoe_slogan_tag_text') ?: 'TAG';
           } elseif(is_search()) {
-              echo 'SEARCH';
+              echo get_boxmoe('boxmoe_slogan_search_text') ?: 'SEARCH';
           } elseif(is_404()) {
-              echo '404';
+              echo get_boxmoe('boxmoe_slogan_404_text') ?: '404';
           } elseif(is_author()) {
-              echo 'AUTHOR';
+              echo get_boxmoe('boxmoe_slogan_author_text') ?: 'AUTHOR';
           } elseif(is_date()) {
-              echo 'DATE';
+              echo get_boxmoe('boxmoe_slogan_date_text') ?: 'DATE';
           } elseif(is_archive()) {
-              echo 'ARCHIVE';
+              echo get_boxmoe('boxmoe_slogan_archive_text') ?: 'ARCHIVE';
           } elseif(is_single()){
-              echo 'POST';
+              echo get_boxmoe('boxmoe_slogan_post_text') ?: 'POST';
           } elseif(is_page()){
               $template_names = array(
-                  'page/p-links.php' => 'MY friend',
-                  'page/p-user_center.php' => 'user center',
+                  'page/p-links.php' => get_boxmoe('boxmoe_slogan_page_links_text') ?: 'MY friend',
+                  'page/p-user_center.php' => get_boxmoe('boxmoe_slogan_page_user_center_text') ?: 'user center',
               );
               $template = get_page_template_slug();
               if($template && isset($template_names[$template])) {
                   echo $template_names[$template];
               } else {
-                  echo 'PAGE';
+                  echo get_boxmoe('boxmoe_slogan_page_text') ?: 'PAGE';
               }
           } ?>
         </span>
