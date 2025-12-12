@@ -292,7 +292,7 @@ hr.horizontal {background-color:transparent}
 hr:not([size]) {height:1px}
 /* sidebar */
 .blog-sidebar .logo {height:35px;}
-.blog-sidebar .position-sticky.top {top:2%;padding-bottom:3rem;}
+.blog-sidebar .position-sticky.top {top:2px;padding-bottom:3rem;}
 .blog-sidebar .widget {padding:30px 25px;padding-top:45px;position:relative;border-radius:var(--bs-border-radius-lg) !important;margin-bottom:50px;width:auto;float:none;background-color:var(--bs-white)}
 .blog-sidebar .widget-title {letter-spacing:0.25px;position:absolute;left:25px;top:-15px;z-index:2;padding:4px 20px;background:var(--bs-white);border:2px solid var(--bs-dark);border-radius:100px;font-size:0.75rem}
 .blog-sidebar .widget ul {list-style:none;}
@@ -370,8 +370,15 @@ hr:not([size]) {height:1px}
     .blog-sidebar .offcanvas-header {opacity:0;transform:translateY(-10px);transition:all 0.3s cubic-bezier(0.4,0,0.2,1);position:relative;z-index:1200;}
     .blog-sidebar .offcanvas-lg.show .offcanvas-header {opacity:1;transform:translateY(0);transition-delay:0.2s;z-index:1200;}
   }
-  @media (min-width:992px){.blog-sidebar .offcanvas-lg .offcanvas-body{padding: 0 15px;}
-}
+  @media (min-width:992px){
+    .blog-sidebar .offcanvas-lg .offcanvas-body{padding: 0 15px;}
+    .blog-sidebar{position:relative;align-self:flex-start}
+    .blog-sidebar .position-sticky{position:sticky;top:20px}
+    .boxmoe-container .row{flex-wrap:nowrap;justify-content:center} /* ⬅️ 恢复居中对齐，修复内容显示异常 */
+    .boxmoe-container .col-lg-8{flex:0 0 66.6667%;max-width:66.6667%}
+    .boxmoe-container .col-lg-4{flex:0 0 33.3333%;max-width:33.3333%}
+  }
+
 /* tag */
 .boxmoe_cat_items {text-align:left;display:flex;flex-wrap:wrap;position:relative;padding: 20px;}
 .boxmoe_cat_items h3 {width:100%;margin-bottom:20px;padding-left:20px;}
@@ -905,6 +912,11 @@ footer .logo {height:35px;}
 .btn-social:hover i{color: var(--bs-white);} 
 .copyright .runtime-line {display:block;}
 .copyright .runtime-line .runtime-prefix {display:inline-block;margin-right:4px;}
+.single-content pre{max-width:100%;overflow:auto;overflow-x:auto;white-space:pre;word-break:normal}
+.single-content code{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;max-width:100%}
+.single-content .wp-block-code,.single-content .wp-block-preformatted{max-width:100%;overflow:auto}
+.single-content .wp-block-code code{white-space:pre}
+.boxmoe-container .col-lg-8{min-width:0}
 .copyright .runtime-line .runtime-num {display:inline-block;font-weight:600;}
 .runtime-icon {margin-right:6px;color:var(--bs-gray-600);} 
 .runtime-days {color:#FB923C;}
