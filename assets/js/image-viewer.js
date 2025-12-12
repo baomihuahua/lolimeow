@@ -92,7 +92,8 @@
     state.wrapper.addEventListener('click',e=>{if(e.target===state.wrapper)close()});
   };
   const collectImages=()=>{
-    const container=document.querySelector('.single-content')||document;
+    const container=document.querySelector('.single-content');
+    if(!container){state.images=[];return}
     const imgs=[...container.querySelectorAll('img')];
     state.images=imgs.map(el=>({el,src:(el.getAttribute('data-src')||el.currentSrc||el.src)}));
     state.images.forEach((it,idx)=>{

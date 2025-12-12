@@ -33,7 +33,7 @@ require_once  get_stylesheet_directory() . '/core/module/fun-msg.php';
 require_once  get_stylesheet_directory() . '/core/module/fun-no-category.php';
 require_once  get_stylesheet_directory() . '/core/module/fun-shortcode.php';
 require_once  get_stylesheet_directory() . '/core/module/fun-fonts.php';
+require_once  get_stylesheet_directory() . '/core/module/fun-markdown.php';
 //boxmoe.com===自定义代码
 add_filter('protected_title_format', function($format){return '%s';});
 add_filter('private_title_format', function($format){return '%s';});
-

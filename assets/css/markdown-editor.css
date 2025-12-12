@@ -1,0 +1,12 @@
+.boxmoe-md-toolbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;position:relative;z-index:200}
+.boxmoe-md-toolbar .md-btn{padding:6px 10px;border:1px solid #ddd;background:#fff;border-radius:4px;cursor:pointer}
+.boxmoe-md-toolbar .md-btn:hover{background:#f0f0f0}
+.boxmoe-md-preview{display:none;border:1px solid #eee;border-radius:6px;padding:12px;margin-top:8px;background:#fafafa}
+.boxmoe-md-preview h1,.boxmoe-md-preview h2,.boxmoe-md-preview h3,.boxmoe-md-preview h4,.boxmoe-md-preview h5,.boxmoe-md-preview h6{margin:10px 0}
+.boxmoe-md-preview pre{background:#2b2b2b;color:#fff;padding:10px;border-radius:6px;overflow:auto}
+.boxmoe-md-preview blockquote{border-left:3px solid #ddd;padding-left:10px;color:#666}
+.boxmoe-md-preview ul,.boxmoe-md-preview ol{padding-left:22px}
+.boxmoe-md-preview img{max-width:100%;height:auto}
+.md-shortcode-select{padding:6px 10px;border:1px solid #ddd;background:#fff;border-radius:4px}
+.boxmoe-md-shortcodes{display:flex;align-items:center;gap:8px;margin-bottom:6px;z-index:210}
+.boxmoe-md-shortcodes .md-sc-label{font-weight:600;color:#555}
