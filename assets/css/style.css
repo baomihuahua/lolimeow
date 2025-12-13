@@ -44,6 +44,214 @@ img.lazy.loaded {opacity:1;}
 @keyframes fadeInDown {from {opacity:0;transform:translateY(-100%);}
 to {opacity:1;transform:translateY(0);}
 }
+
+/* 文章密码保护表单样式 */
+.password-protected-form {
+    background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.9) 100%);
+    border-radius: 16px;
+    padding: 40px 30px;
+    margin: 30px 0;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.3);
+    text-align: center;
+}
+
+.password-form-title {
+    color: #333;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #F472B6, #FB923C);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.password-form-description {
+    color: #666;
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.password-form-group {
+    max-width: 500px;
+    margin: 0 auto 20px;
+    position: relative;
+}
+
+.password-input-label {
+    display: block;
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #666;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    background: #fff;
+    padding: 0 8px;
+}
+
+.password-input:focus + .password-input-label,
+.password-input:not(:placeholder-shown) + .password-input-label {
+    top: -10px;
+    font-size: 12px;
+    color: #F472B6;
+    background: #fff;
+    border-radius: 4px;
+}
+
+[data-bs-theme="dark"] .password-input-label {
+    background: rgba(40,40,40,0.95);
+    color: #aaa;
+}
+
+[data-bs-theme="dark"] .password-input:focus + .password-input-label,
+[data-bs-theme="dark"] .password-input:not(:placeholder-shown) + .password-input-label {
+    background: rgba(40,40,40,0.95);
+    color: #7C3AED;
+}
+
+.password-input {
+    flex: 1;
+    height: 45px;
+    border: 1px solid #E8EEFF;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    transition: border-color .18s ease, box-shadow .18s ease;
+    background: #fff;
+    box-shadow: none;
+    caret-color: #F472B6;
+    box-sizing: border-box;
+}
+
+.password-input:focus::placeholder {
+    opacity: 0;
+}
+
+.password-input:not(:placeholder-shown)::placeholder {
+    opacity: 0;
+}
+
+.password-input:hover {
+    border-color: #D6E0FF;
+    background: #fff;
+}
+
+.password-input:focus {
+    outline: none;
+    border-color: #F472B6;
+    box-shadow: 0 0 0 2px rgba(244,114,182,0.18);
+    background: #fff;
+}
+
+/* 登录页面密码可见性切换按钮样式 */
+.password-field {
+    position: relative;
+}
+
+.password-field span {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #999;
+    font-size: 16px;
+    z-index: 10;
+}
+
+.password-field span:hover {
+    color: #F472B6;
+}
+
+/* 调整密码输入框的内边距，为切换按钮留出空间 */
+.password-field .password-input {
+    padding-right: 40px;
+}
+
+/* 深色模式下的密码切换按钮样式 */
+[data-bs-theme="dark"] .password-field span {
+    color: #666;
+}
+
+[data-bs-theme="dark"] .password-field span:hover {
+    color: #7C3AED;
+}
+
+.password-submit {
+    height: 45px;
+    padding: 0 25px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: linear-gradient(135deg, #F472B6, #FB923C);
+    color: white;
+    box-shadow: 0 4px 15px rgba(244,114,182,0.3);
+}
+
+.password-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(244,114,182,0.4);
+    background: linear-gradient(135deg, #FB923C, #F472B6);
+}
+
+.password-submit:active {
+    transform: translateY(0);
+}
+
+/* 深色模式适配 */
+[data-bs-theme="dark"] .password-protected-form {
+    background: linear-gradient(135deg, rgba(20,20,20,0.95) 0%, rgba(30,30,30,0.9) 100%);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+[data-bs-theme="dark"] .password-form-title {
+    color: #fff;
+    background: linear-gradient(135deg, #7C3AED, #60A5FA);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+[data-bs-theme="dark"] .password-form-description {
+    color: #aaa;
+}
+
+[data-bs-theme="dark"] .password-input {
+    background: rgba(40,40,40,0.95);
+    border-color: #444;
+    color: #fff;
+    box-shadow: none;
+}
+
+[data-bs-theme="dark"] .password-input:hover {
+    border-color: #60A5FA;
+    background: rgba(40,40,40,0.95);
+}
+
+[data-bs-theme="dark"] .password-input:focus {
+    border-color: #7C3AED;
+    box-shadow: 0 0 0 2px rgba(124,58,237,0.18);
+    background: rgba(40,40,40,0.95);
+}
+
+[data-bs-theme="dark"] .password-submit {
+    background: linear-gradient(135deg, #7C3AED, #60A5FA);
+    box-shadow: 0 4px 15px rgba(124,58,237,0.3);
+}
+
+[data-bs-theme="dark"] .password-submit:hover {
+    box-shadow: 0 6px 20px rgba(124,58,237,0.4);
+    background: linear-gradient(135deg, #60A5FA, #7C3AED);
+}
 .boxmoe_header .navbar .navbar-nav .nav-item .nav-link {font-size:0.9rem;font-weight:400;color:var(--bs-dark);padding:0.25rem 1rem;border-radius:20px;position:relative;z-index:1;transition:all 0.3s ease;border:1px solid transparent;}
 .boxmoe_header .navbar .navbar-nav .nav-item .nav-link:before {content:'';position:absolute;top:0;left:0;right:0;bottom:0;border-radius:20px;z-index:-1;opacity:0;transition:opacity 0.3s ease;}
 .boxmoe_header .navbar .navbar-nav .nav-item .nav-link:hover,.boxmoe_header .navbar .navbar-nav .nav-item .nav-link.active {color:var(--bs-dark);border:1px solid var(--bs-dark);}
@@ -292,7 +500,6 @@ hr.horizontal {background-color:transparent}
 hr:not([size]) {height:1px}
 /* sidebar */
 .blog-sidebar .logo {height:35px;}
-.blog-sidebar .position-sticky.top {top:2px;padding-bottom:3rem;}
 .blog-sidebar .widget {padding:30px 25px;padding-top:45px;position:relative;border-radius:var(--bs-border-radius-lg) !important;margin-bottom:50px;width:auto;float:none;background-color:var(--bs-white)}
 .blog-sidebar .widget-title {letter-spacing:0.25px;position:absolute;left:25px;top:-15px;z-index:2;padding:4px 20px;background:var(--bs-white);border:2px solid var(--bs-dark);border-radius:100px;font-size:0.75rem}
 .blog-sidebar .widget ul {list-style:none;}
@@ -370,14 +577,8 @@ hr:not([size]) {height:1px}
     .blog-sidebar .offcanvas-header {opacity:0;transform:translateY(-10px);transition:all 0.3s cubic-bezier(0.4,0,0.2,1);position:relative;z-index:1200;}
     .blog-sidebar .offcanvas-lg.show .offcanvas-header {opacity:1;transform:translateY(0);transition-delay:0.2s;z-index:1200;}
   }
-  @media (min-width:992px){
-    .blog-sidebar .offcanvas-lg .offcanvas-body{padding: 0 15px;}
-    .blog-sidebar{position:relative;align-self:flex-start}
-    .blog-sidebar .position-sticky{position:sticky;top:20px}
-    .boxmoe-container .row{flex-wrap:nowrap;justify-content:center} /* ⬅️ 恢复居中对齐，修复内容显示异常 */
-    .boxmoe-container .col-lg-8{flex:0 0 66.6667%;max-width:66.6667%}
-    .boxmoe-container .col-lg-4{flex:0 0 33.3333%;max-width:33.3333%}
-  }
+  @media (min-width:992px){.blog-sidebar .offcanvas-lg .offcanvas-body{padding: 0 15px;}
+}
 
 /* tag */
 .boxmoe_cat_items {text-align:left;display:flex;flex-wrap:wrap;position:relative;padding: 20px;}
@@ -674,13 +875,47 @@ hr:not([size]) {height:1px}
 .post-toc-container.visible {opacity:1;visibility:visible;}
 .post-toc-btn {position:fixed;left:30px;top:50%;transform:translateY(-50%);cursor:pointer;width:40px;height:40px;line-height:35px;text-align:center;border: 2px solid var(--bs-dark);border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,0,0.1);transition:all 0.3s ease;opacity:0;visibility:hidden;}
 .post-toc-btn.visible {opacity:1;visibility:visible;}
-.post-toc {display:none;position:fixed;left:80px;top:40%;width:400px;background:var(--bs-white);border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,0.1);padding:15px;z-index:100;}
+.post-toc {display:none;position:fixed;left:80px;top:20%;width:400px;max-height:60vh;background:var(--bs-white);border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,0.1);padding:15px;z-index:100;}
 .post-toc.show {display:block;}
 .toc-title {font-size:16px;font-weight:bold;margin-bottom:10px;padding-bottom:5px;border-bottom:1px solid #eee;}
-.toc-list {display:flex;flex-direction:column;gap:8px;}
+.toc-list {display:flex;flex-direction:column;gap:8px;max-height:calc(60vh - 50px);overflow-y:auto;padding-right:5px;}
 .toc-list a {color:var(--bs-gray-700);font-size:0.88rem;font-weight:500;text-decoration:none;transition:all 0.3s ease;padding:5px 0;border-bottom:1px dashed #c6c4c4;}
 .toc-list a:hover,.toc-list a.active {color:var(--bs-primary);transform:translateX(5px);}
 @media (max-width:768px) {.post-toc-btn,.post-toc {display:none;}
+}
+
+/* 扁平风格滚动条样式 */
+.toc-list::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.toc-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.toc-list::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+    transition: background 0.3s ease;
+}
+
+.toc-list::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* 深色模式下的滚动条样式 */
+[data-bs-theme="dark"] .toc-list::-webkit-scrollbar-track {
+    background: #333;
+}
+
+[data-bs-theme="dark"] .toc-list::-webkit-scrollbar-thumb {
+    background: #666;
+}
+
+[data-bs-theme="dark"] .toc-list::-webkit-scrollbar-thumb:hover {
+    background: #888;
 }
 .post-actions {display:flex;gap:15px;justify-content:center;align-items:center;padding:10px 0;}
 .action-btn {display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:4px 15px;border:1px solid var(--bs-dark);border-radius:20px;background:var(--bs-white);color:var(--bs-dark);font-size:0.85rem;font-weight:500;cursor:pointer;transition:all 0.3s cubic-bezier(.5,2.5,.7,.7);line-height:1;}

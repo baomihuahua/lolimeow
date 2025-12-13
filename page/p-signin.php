@@ -38,19 +38,19 @@ if (is_user_logged_in()){
                      </p>
                   </div>
                   <form class="needs-validation mb-6" action="" method="post" id="loginform" novalidate>
-                     <div class="mb-3">
-                        <label for="username" class="form-label">
+                     <div class="form-group password-form-group">
+                        <input type="text" name="username" class="form-control password-input" id="username" required placeholder="电子邮件/用户名" />
+                        <label for="username" class="password-input-label">
                         电子邮件/用户名
                            <span class="text-danger">*</span>
                         </label>
-                        <input type="text" name="username" class="form-control" id="username" required>
                         <div class="invalid-feedback">请输入用户名或邮箱。</div>
                      </div>
-                     <div class="mb-3">
-                        <label for="password" class="form-label">密码<span class="text-danger">*</span></label>
+                     <div class="form-group password-form-group">
                         <div class="password-field position-relative">
-                           <input type="password" name="password" class="form-control fakePassword" id="password" required>
+                           <input type="password" name="password" class="form-control password-input fakePassword" id="password" required placeholder="密码" />
                            <span><i class="bi bi-eye-slash passwordToggler"></i></span>
+                           <label for="password" class="password-input-label">密码<span class="text-danger">*</span></label>
                            <div class="invalid-feedback">请输入密码。</div>
                         </div>
                      </div>
