@@ -150,11 +150,11 @@ input[type="number"].number-text-d {width:70px;}
 #optionsframework-wrap .el-button:active {color:#3a8ee6;border-color:#3a8ee6;outline:0;}
 #optionsframework-wrap .el-button:focus,#optionsframework-wrap .el-button:hover {color:#409EFF;border-color:#c6e2ff;background-color:#ecf5ff;}
 #optionsframework-wrap  textarea:focus {border:1px solid #daeada;}
-#optionsframework-wrap .set-main-plane {flex:1;display:flex;align-items:stretch;height:100%;background-color:#000;border-top-right-radius:2rem;border-top-left-radius:2rem;}
-#optionsframework-wrap .navbar-brand {float:left;width:100%;height:75px;line-height:56px;list-style:none;background:#61aac5;border-top-left-radius:2rem;}
+#optionsframework-wrap .set-main-plane {flex:1;display:flex;align-items:stretch;height:100%;background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);border-top-right-radius:2rem;border-top-left-radius:2rem;}
+#optionsframework-wrap .navbar-brand {float:left;width:100%;height:75px;line-height:56px;list-style:none;background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);border-top-left-radius:2rem;}
 #optionsframework-wrap .navbar-brand img {margin:1.8em 1em;}
-/**菜单**/#optionsframework-wrap .set-main-menu {width:250px;flex-direction:column;border-top-left-radius:2rem;display:flex;background-color:#000;}
-#optionsframework-wrap .nav-tab-wrapper {height:100%;border-right:solid 1px #e6e6e6;list-style:none;padding-left:0;padding-top:0 !important;border-bottom:1px solid #e6e6e6 !important;background-color:#000;}
+/**菜单**/#optionsframework-wrap .set-main-menu {width:250px;flex-direction:column;border-top-left-radius:2rem;display:flex;background:linear-gradient(180deg, #f093fb 0%, #f5576c 100%);}
+#optionsframework-wrap .nav-tab-wrapper {height:100%;border-right:solid 1px rgba(255,255,255,0.2);list-style:none;padding-left:0;padding-top:0 !important;border-bottom:1px solid rgba(255,255,255,0.2) !important;background:linear-gradient(180deg, #f093fb 0%, #f5576c 100%);}
 #optionsframework-wrap .nav-tab {float:left;width:100%;border:0;border-bottom:none;margin-left:0;font-weight:500;background:initial;text-decoration:none;white-space:nowrap;height:56px;line-height:56px;position:relative;list-style:none;font-size:14px;color:#686a70;padding:0 20px;cursor:pointer;-webkit-transition:border-color .3s,background-color .3s,color .3s;box-sizing:border-box;text-align:left;}
 #optionsframework-wrap .nav-tab-active,#optionsframework-wrap .nav-tab:focus,#optionsframework-wrap .nav-tab:hover {outline:0;border-bottom:0;color:#000;background:#e8e9e9;}
 /**内容区**/#optionsframework {max-width:100%;}
@@ -189,7 +189,7 @@ h1 .nav-tab,h2 .nav-tab,h3 .nav-tab,nav .nav-tab {margin:0;border-bottom:0;}
 .nav-tab-wrapper ul li a:focus {outline:none;box-shadow:none;}
 .nav-tab-wrapper ul li a:active {outline:none;}
 .boxmoe-options-site-wrap {display:grid;grid-template-columns:280px 1fr;}
-.nav-tab-wrapper {background:#0b121b;color:white;border-top-left-radius:2rem;display:flex;flex-direction:column;}
+.nav-tab-wrapper {background:linear-gradient(180deg, #f093fb 0%, #f5576c 100%);color:white;border-top-left-radius:2rem;display:flex;flex-direction:column;}
 .nav-tab-wrapper a {color:inherit;}
 .nav-tab-wrapper ul {margin-bottom:auto;}
 .nav-tab-wrapper ul li a {display:block;padding:0.75rem 0.5rem 0.75rem 2rem;position:relative;color:#fff;}

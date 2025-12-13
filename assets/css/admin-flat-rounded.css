@@ -1,12 +1,12 @@
 /* Admin Flat Rounded Theme */
-#wpadminbar{background:#2563eb !important;border-bottom:1px solid #1d4ed8 !important}
-#wpadminbar .ab-item, #wpadminbar a.ab-item{color:#e6f0ff !important}
-#wpadminbar .ab-item:hover, #wpadminbar a.ab-item:hover{background:#1d4ed8 !important;color:#ffffff !important}
+#wpadminbar{background:linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;border-bottom:1px solid rgba(255,255,255,0.2) !important}
+#wpadminbar .ab-item, #wpadminbar a.ab-item{color:#ffffff !important}
+#wpadminbar .ab-item:hover, #wpadminbar a.ab-item:hover{background:rgba(255,255,255,0.1) !important;color:#ffffff !important}
 
-#adminmenu, #adminmenu .wp-submenu, #adminmenuback, #adminmenuwrap{background:#1e3a8a !important}
-#adminmenu .wp-submenu{background:#1d4ed8 !important}
-#adminmenu a{color:#e0eaff !important}
-#adminmenu li.menu-top:hover, #adminmenu li.opensub > a.menu-top, #adminmenu li.wp-has-current-submenu > a.wp-has-current-submenu{background:#2563eb !important;color:#ffffff !important}
+#adminmenu, #adminmenu .wp-submenu, #adminmenuback, #adminmenuwrap{background:linear-gradient(180deg, #f093fb 0%, #f5576c 100%) !important}
+#adminmenu .wp-submenu{background:linear-gradient(180deg, #f5576c 0%, #f093fb 100%) !important}
+#adminmenu a{color:#ffffff !important}
+#adminmenu li.menu-top:hover, #adminmenu li.opensub > a.menu-top, #adminmenu li.wp-has-current-submenu > a.wp-has-current-submenu{background:rgba(255,255,255,0.2) !important;color:#ffffff !important}
 #adminmenu .wp-submenu a:hover, #adminmenu .wp-submenu li.current a{color:#ffffff !important}
 
 .wrap h1, .wrap h2, .wrap h3{color:#0ea5e9}
