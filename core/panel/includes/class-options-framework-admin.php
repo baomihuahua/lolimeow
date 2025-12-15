@@ -85,10 +85,10 @@ class Options_Framework_Admin {
 		$menu = array(
 
 			// Modes: submenu, menu
-            'mode' => 'submenu',
+			'mode' => 'menu',
 
-            // Submenu default settings
-            'page_title' => __( '盒子萌主题设置', 'textdomain' ),
+			// Submenu default settings
+			'page_title' => __( '盒子萌主题设置', 'textdomain' ),
 			'menu_title' => __('盒子萌主题设置', 'textdomain'),
 			'capability' => 'edit_theme_options',
 			'menu_slug' => 'boxmoe_options',
@@ -209,7 +209,12 @@ class Options_Framework_Admin {
 		<div class="header-set-title">
 		<h2 class="themes-name "><i class="navon"></i><?php echo esc_html( $menu['page_title'] ); ?></h2>
 		<div class="of-search"><input type="search" id="of-search-input" placeholder="搜索设置名称" /></div>
-		<a href="https://www.boxmoe.com/706.html" target="_blank" rel="external nofollow" class="el-button"><i class="cx cx-begin"></i> 在线文档 | <span id="dbox"></span></a>
+		<div class="el-button" style="padding: 8px 16px; line-height: 1.5; display: inline-block; text-align: center;">
+			<a href="https://www.boxmoe.com/706.html" target="_blank" rel="external nofollow" style="color: inherit; text-decoration: none;">📃在线文档</a>  
+			🚀V<?php echo THEME_VERSION; ?>  
+			🎉更新日期：2025-12-16<br>
+			🥰本主题二次创作 <a href="https://gl.baimu.live/864" target="_blank" rel="external nofollow" style="color: inherit; text-decoration: underline;">白木</a>
+		</div>
 		</div>			
 				<div id="optionsframework" class="postbox">
 					<form action="options.php" method="post">
@@ -266,21 +271,23 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 });
+
+// 📡 获取并更新最新版本信息
 var boxmoe_version = function () {
-    var dboxElement = document.getElementById("dbox");
-    dboxElement.innerHTML = "获取中...";
     fetch("https://doc.boxmoe.com/wp-json/themes/v1/version/lolimeow")
         .then(response => response.json())
         .then(data => {
-            dboxElement.innerHTML = `版本:${data.data.version} 更新日期:${data.data.date}`;
-            document.getElementById("vbox").innerHTML = data.data.version;
+            var vboxElement = document.getElementById("vbox");
+            if (vboxElement) {
+                vboxElement.innerHTML = data.data.version;
+            }
         })
         .catch(error => {
-            console.error('Error:', error);
-            dboxElement.innerHTML = "获取失败";
+            console.error('Error fetching version:', error);
         });
 };
 boxmoe_version();
+
 var ofResetBtn=document.getElementById('of-reset-slogan-btn');
 var mask=document.getElementById('of-slogan-modal-mask');
 var confirmBtn=document.getElementById('of-slogan-confirm');
@@ -314,6 +321,10 @@ if(ofResetBtn&&mask&&confirmBtn&&cancelBtn){
 	 * @uses $_POST['reset'] to restore default options
 	 */
 	function validate_options( $input ) {
+
+		// 🥳 增加资源限制，防止保存时出现 502 错误
+		@set_time_limit( 300 );
+		@ini_set( 'memory_limit', '512M' );
 
 		/*
 		 * Restore Defaults.

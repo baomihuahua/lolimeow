@@ -73,28 +73,28 @@ function boxmoe_get_avatar($avatar, $id_or_email, $size = 96, $default = '', $al
     if (isset($user_id)) {
         $user_avatar_url = get_user_meta($user_id, 'user_avatar', true);
         if ($user_avatar_url) { 
-            return '<img src="' . $user_avatar_url . '" class="' . $class . '" alt="avatar" />'; // ⬅️ 优先使用用户自定义上传头像
+            return '<img src="' . esc_url($user_avatar_url) . '" class="' . $class . '" width="' . $size . '" height="' . $size . '" alt="avatar" />'; // ⬅️ 优先使用用户自定义上传头像
         } elseif (stripos($email, "@qq.com"))  {
             $qq = str_ireplace("@qq.com", "", $email);
             if (preg_match("/^\d+$/", $qq)) {
                 $qqavatar = "https://" . boxmoe_qqavatar_host() . "/headimg_dl?dst_uin=" . $qq . "&spec=100";
-                return '<img src="' . $qqavatar . '" class="' . $class . '" alt="avatar" />'; // ⬅️ QQ 邮箱且为纯数字，使用 QQ 头像
+                return '<img src="' . esc_url($qqavatar) . '" class="' . $class . '" width="' . $size . '" height="' . $size . '" alt="avatar" />'; // ⬅️ QQ 邮箱且为纯数字，使用 QQ 头像
             } else {
-                return '<img src="' . boxmoe_default_avatar_url() . '" class="' . $class . '" alt="avatar" />'; // ⬅️ 非纯数字 QQ 邮箱，回退到本地默认头像
+                return '<img src="' . esc_url(boxmoe_default_avatar_url()) . '" class="' . $class . '" width="' . $size . '" height="' . $size . '" alt="avatar" />'; // ⬅️ 非纯数字 QQ 邮箱，回退到本地默认头像
             }
         } else {
-            return '<img src="' . boxmoe_default_avatar_url() . '" class="' . $class . '" alt="avatar" />'; // ⬅️ 无自定义头像时统一使用本地默认头像
+            return '<img src="' . esc_url(boxmoe_default_avatar_url()) . '" class="' . $class . '" width="' . $size . '" height="' . $size . '" alt="avatar" />'; // ⬅️ 无自定义头像时统一使用本地默认头像
         }
     } elseif (stripos($email, "@qq.com"))  {
         $qq = str_ireplace("@qq.com", "", $email);
         if (preg_match("/^\d+$/", $qq)) {
             $qqavatar = "https://" . boxmoe_qqavatar_host() . "/headimg_dl?dst_uin=" . $qq . "&spec=100";
-            return '<img src="' . $qqavatar . '" class="' . $class . '" alt="avatar" />'; // ⬅️ 访客 QQ 邮箱为纯数字，使用 QQ 头像
+            return '<img src="' . esc_url($qqavatar) . '" class="' . $class . '" width="' . $size . '" height="' . $size . '" alt="avatar" />'; // ⬅️ 访客 QQ 邮箱为纯数字，使用 QQ 头像
         } else {
-            return '<img src="' . boxmoe_default_avatar_url() . '" class="' . $class . '" alt="avatar" />'; // ⬅️ 其他访客邮箱，使用本地默认头像
+            return '<img src="' . esc_url(boxmoe_default_avatar_url()) . '" class="' . $class . '" width="' . $size . '" height="' . $size . '" alt="avatar" />'; // ⬅️ 其他访客邮箱，使用本地默认头像
         }
     } else {
-        return '<img src="' . boxmoe_default_avatar_url() . '" class="' . $class . '" alt="avatar" />'; // ⬅️ 无邮箱信息时统一使用本地默认头像
+        return '<img src="' . esc_url(boxmoe_default_avatar_url()) . '" class="' . $class . '" width="' . $size . '" height="' . $size . '" alt="avatar" />'; // ⬅️ 无邮箱信息时统一使用本地默认头像
     }
 }
 add_filter('get_avatar', 'boxmoe_get_avatar', 10, 6);

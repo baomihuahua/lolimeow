@@ -20,6 +20,14 @@ function boxmoe_fonts_inline_style(){
         $fallback = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans',sans-serif";
         $css .= "body{font-family:'".esc_attr($default)."',".$fallback.";}";
     }
+    
+    // 欢迎语独立字体
+    $welcome_font = get_boxmoe('boxmoe_welcome_font');
+    if(!empty($welcome_font) && $welcome_font !== 'default'){
+        $fallback = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans',sans-serif";
+        $css .= ".boxmoe-typing-animation{font-family:'".esc_attr($welcome_font)."',".$fallback.";}";
+    }
+    
     if($css){
         wp_add_inline_style('boxmoe-style', $css);
     }
@@ -186,7 +194,7 @@ function boxmoe_fonts_table_render($option_name, $value, $val){
         .'<div class="of-modal-body">'
         .'<label>显示名称</label><input type="text" id="bmf-name" class="of-input" placeholder="例如：My Sans">'
         .'<label style="display:block;margin-top:8px">上传 woff2</label>'
-        .'<input type="text" id="bmf-woff2" class="upload of-input" placeholder="No file chosen" />'
+        .'<input type="text" id="bmf-woff2" class="upload of-input" placeholder="没有选择文件" />'
         .'<input type="button" id="bmf-upload-btn" class="upload-button button" value="上传" />'
         .'<div class="screenshot" id="bmf-woff2-image"></div>'
         .'<label style="display:block;margin-top:8px">自定义 woff2 链接</label>'

@@ -1,290 +1,151 @@
 <?php
-// 安全设置--------------------------boxmoe.com--------------------------
-if(!defined('ABSPATH')){
-    echo'Look your sister';
-    exit;
-}
+/**
+ * @link https://www.boxmoe.com
+ * @package lolimeow
+ */
 
-// 设置菜单--------------------------boxmoe.com--------------------------
-function boxmoe_options_menu_filter($menu) {
-	$menu['mode'] = 'menu';
-	$menu['page_title'] = 'Boxmoe主题设置';
-	$menu['menu_title'] = 'Boxmoe主题设置';
-	$menu['menu_slug'] = 'boxmoe-options';
-	$menu['icon_url'] = 'dashicons-admin-generic';
-	$menu['position'] = '61';
-	return $menu;
+//boxmoe.com===后台登录页美化
+function boxmoe_admin_login_style() {
+    wp_enqueue_style('lolimeow-admin-login', get_template_directory_uri() . '/assets/css/admin-login.css', array(), '1.1');
 }
-add_filter('optionsframework_menu', 'boxmoe_options_menu_filter');
+add_action('login_enqueue_scripts', 'boxmoe_admin_login_style');
 
-//编辑器TinyMCE增强
-function enable_more_buttons($buttons)
-{
-	$buttons[] = 'boxmoe_emoji';
-	$buttons[] = 'boxmoe_clearformat';
-	$buttons[] = 'hr';
-	$buttons[] = 'del';
-	$buttons[] = 'sub';
-	$buttons[] = 'sup';
-	$buttons[] = 'fontselect';
-	$buttons[] = 'fontsizeselect';
-	$buttons[] = 'cleanup';
-	$buttons[] = 'styleselect';
-	$buttons[] = 'wp_page';
-	$buttons[] = 'anchor';
-	$buttons[] = 'backcolor';
-	return $buttons;
+// 🔗 后台所有链接新窗口打开
+function boxmoe_admin_all_links_new_tab() {
+    if (get_boxmoe('boxmoe_admin_all_links_new_tab')) {
+        ?>
+        <script type="text/javascript">
+            jQuery(document).ready(function($) {
+                $('a').each(function() {
+                    var href = $(this).attr('href');
+                    if (href && href.indexOf('javascript') === -1 && href !== '#') {
+                        $(this).attr('target', '_blank');
+                    }
+                });
+            });
+        </script>
+        <?php
+    }
 }
-add_filter("mce_buttons", "enable_more_buttons");
+add_action('admin_footer', 'boxmoe_admin_all_links_new_tab');
 
-// 添加自定义表情按钮
-function add_boxmoe_emoji_button($plugins) {
-	$plugins['boxmoe_emoji'] = get_template_directory_uri() . '/assets/js/tinymce-emoji.js';
-	return $plugins;
-}
-add_filter('mce_external_plugins', 'add_boxmoe_emoji_button');
-function add_boxmoe_clearformat_button($plugins) {
-    $plugins['boxmoe_clearformat'] = get_template_directory_uri() . '/assets/js/tinymce-clear-format.js';
-    $plugins['boxmoe_precode_paste'] = get_template_directory_uri() . '/assets/js/tinymce-precode-paste.js';
-    return $plugins;
-}
-add_filter('mce_external_plugins', 'add_boxmoe_clearformat_button');
-function boxmoe_tinymce_emoji($init) {
-	$emoji_list = array(
-		'😀' => '笑脸',
-		'😂' => '笑哭',
-		'😍' => '爱心眼',
-		'🤔' => '思考',
-		'😊' => '害羞',
-		'👍' => '点赞',
-		'🎉' => '庆祝',
-		'❤️' => '红心',
-		'😎' => '酷',
-		'😴' => '睡觉',
-		'😭' => '大哭',
-		'😡' => '生气',
-		'🤮' => '呕吐',
-		'🥳' => '派对',
-		'😱' => '惊恐',
-		'🤣' => '笑倒',
-		'🥰' => '喜欢',
-		'😇' => '天使',
-		'🤩' => '星星眼',
-		'🤪' => '搞怪'
-	);	
-	$init['boxmoe_emoji_list'] = json_encode($emoji_list, JSON_HEX_QUOT | JSON_HEX_TAG | JSON_UNESCAPED_UNICODE);
-	return $init;
-}
-add_filter('tiny_mce_before_init', 'boxmoe_tinymce_emoji');
+// 🛡️ 屏蔽后台页脚版本信息
+function change_footer_admin () {return '';}
+add_filter('admin_footer_text', 'change_footer_admin', 9999);
+function change_footer_version() {return '';}
+add_filter( 'update_footer', 'change_footer_version', 9999);
 
-// 添加HTML编辑器表情按钮
-function boxmoe_html_editor_emoji() {
-	echo '<div class="quicktags-toolbar-emoji">
-		<strong>表情：</strong>
-		<button type="button" class="emoji-btn" data-emoji="😀" title="笑脸">😀</button>
-		<button type="button" class="emoji-btn" data-emoji="😂" title="笑哭">😂</button>
-		<button type="button" class="emoji-btn" data-emoji="😍" title="爱心眼">😍</button>
-		<button type="button" class="emoji-btn" data-emoji="🤔" title="思考">🤔</button>
-		<button type="button" class="emoji-btn" data-emoji="😊" title="害羞">😊</button>
-		<button type="button" class="emoji-btn" data-emoji="👍" title="点赞">👍</button>
-		<button type="button" class="emoji-btn" data-emoji="🎉" title="庆祝">🎉</button>
-		<button type="button" class="emoji-btn" data-emoji="❤️" title="红心">❤️</button>
-		<button type="button" class="emoji-btn" data-emoji="😎" title="酷">😎</button>
-		<button type="button" class="emoji-btn" data-emoji="😴" title="睡觉">😴</button>
-		<button type="button" class="emoji-btn" data-emoji="😭" title="大哭">😭</button>
-		<button type="button" class="emoji-btn" data-emoji="😡" title="生气">😡</button>
-		<button type="button" class="emoji-btn" data-emoji="🤮" title="呕吐">🤮</button>
-		<button type="button" class="emoji-btn" data-emoji="🥳" title="派对">🥳</button>
-		<button type="button" class="emoji-btn" data-emoji="😱" title="惊恐">😱</button>
-		<button type="button" class="emoji-btn" data-emoji="🤣" title="笑倒">🤣</button>
-		<button type="button" class="emoji-btn" data-emoji="🥰" title="喜欢">🥰</button>
-		<button type="button" class="emoji-btn" data-emoji="😇" title="天使">😇</button>
-		<button type="button" class="emoji-btn" data-emoji="🤩" title="星星眼">🤩</button>
-		<button type="button" class="emoji-btn" data-emoji="🤪" title="搞怪">🤪</button>
-	</div>
-	<style>
-.quicktags-toolbar-emoji{background:#f5f5f5;padding:5px;border-radius:3px;margin:5px 0;position:relative;z-index:100;clear:both;display:block;}.emoji-btn{padding:4px 8px;margin:0 2px;border:1px solid #ddd;background:#fff;border-radius:3px;cursor:pointer;}.emoji-btn:hover{background:#f0f0f0;}#wp-content-editor-container{margin-top:5px;}
-	</style>
-	<script>
-		jQuery(document).ready(function($) {
-			var $toolbar = $(".quicktags-toolbar-emoji");
-			var $editorToolbar = $("#wp-content-editor-tools");
-			if($editorToolbar.length) {
-				$toolbar.insertAfter($editorToolbar);
-			}
-			
-			$(".emoji-btn").click(function() {
-				var emoji = $(this).data("emoji");
-				var textarea = $("#content");
-				var caretPos = textarea[0].selectionStart;
-				var textAreaTxt = textarea.val();
-				textarea.val(textAreaTxt.substring(0, caretPos) + emoji + textAreaTxt.substring(caretPos));
-			});
-		});
-	</script>';
+// 🎨 后台管理配色方案
+function boxmoe_admin_color_scheme() {
+    wp_enqueue_style('lolimeow-admin-color', get_template_directory_uri() . '/assets/css/admin-color.css', array(), '1.1');
 }
-add_action('edit_form_after_title', 'boxmoe_html_editor_emoji');
+add_action('admin_enqueue_scripts', 'boxmoe_admin_color_scheme');
 
-// 评论回复编辑器上添加表情按钮
-function add_comment_emoji_buttons() {
-    $screen = get_current_screen();
-    if ($screen->id !== 'edit-comments') {
+// 📝 文章列表显示缩略图
+function boxmoe_admin_post_thumbnail_column($columns) {
+    $columns['boxmoe_post_thumb'] = '缩略图';
+    return $columns;
+}
+add_filter('manage_posts_columns', 'boxmoe_admin_post_thumbnail_column');
+
+function boxmoe_admin_post_thumbnail_column_content($column_name, $post_id) {
+    if ($column_name == 'boxmoe_post_thumb') {
+        $post_thumbnail_id = get_post_thumbnail_id($post_id);
+        if ($post_thumbnail_id) {
+            $image = wp_get_attachment_image_src($post_thumbnail_id, 'thumbnail');
+            echo '<img src="' . $image[0] . '" style="width:50px;height:50px;border-radius:3px;object-fit:cover;" />';
+        } else {
+            echo '<span style="color:#ddd;font-size:30px;">🖼️</span>';
+        }
+    }
+}
+add_action('manage_posts_custom_column', 'boxmoe_admin_post_thumbnail_column_content', 10, 2);
+
+// 🛠️ 仪表盘小工具
+function boxmoe_dashboard_widget_function() {
+    echo '<div style="text-align:center;">
+    <img src="'.boxmoe_theme_url().'/assets/images/logo.png" style="width:100px;margin-bottom:10px;">
+    <h3>Lolimeow Theme</h3>
+    <p>Version: '.THEME_VERSION.'</p>
+    <p>By <a href="https://www.boxmoe.com" target="_blank">Boxmoe</a></p>
+    </div>';
+}
+function boxmoe_add_dashboard_widgets() {
+    wp_add_dashboard_widget('boxmoe_dashboard_widget', '关于主题', 'boxmoe_dashboard_widget_function');
+}
+add_action('wp_dashboard_setup', 'boxmoe_add_dashboard_widgets');
+
+
+// 🧹 清理后台头部无用信息
+function boxmoe_remove_admin_head_info() {
+    remove_action('admin_print_scripts', 'print_emoji_detection_script');
+    remove_action('admin_print_styles', 'print_emoji_styles');
+}
+add_action('admin_init', 'boxmoe_remove_admin_head_info');
+
+// 🔒 阻止非管理员访问后台
+function boxmoe_restrict_admin_access() {
+    // 避免重定向循环：检查当前是否正在重定向，或者是否是登录页面相关请求
+    if (wp_doing_ajax()) {
         return;
     }
-    echo '<div class="quicktags-toolbar-emoji comment-emoji-toolbar">
-        <strong>表情：</strong>
-        <button type="button" class="emoji-btn" data-emoji="😀" title="笑脸">😀</button>
-        <button type="button" class="emoji-btn" data-emoji="😂" title="笑哭">😂</button>
-        <button type="button" class="emoji-btn" data-emoji="😍" title="爱心眼">😍</button>
-        <button type="button" class="emoji-btn" data-emoji="🤔" title="思考">🤔</button>
-        <button type="button" class="emoji-btn" data-emoji="😊" title="害羞">😊</button>
-        <button type="button" class="emoji-btn" data-emoji="👍" title="点赞">👍</button>
-        <button type="button" class="emoji-btn" data-emoji="🎉" title="庆祝">🎉</button>
-        <button type="button" class="emoji-btn" data-emoji="❤️" title="红心">❤️</button>
-        <button type="button" class="emoji-btn" data-emoji="😎" title="酷">😎</button>
-        <button type="button" class="emoji-btn" data-emoji="😴" title="睡觉">😴</button>
-        <button type="button" class="emoji-btn" data-emoji="😭" title="大哭">😭</button>
-        <button type="button" class="emoji-btn" data-emoji="😡" title="生气">😡</button>
-        <button type="button" class="emoji-btn" data-emoji="🤮" title="呕吐">🤮</button>
-        <button type="button" class="emoji-btn" data-emoji="🥳" title="派对">🥳</button>
-        <button type="button" class="emoji-btn" data-emoji="😱" title="惊恐">😱</button>
-        <button type="button" class="emoji-btn" data-emoji="🤣" title="笑倒">🤣</button>
-        <button type="button" class="emoji-btn" data-emoji="🥰" title="喜欢">🥰</button>
-        <button type="button" class="emoji-btn" data-emoji="😇" title="天使">😇</button>
-        <button type="button" class="emoji-btn" data-emoji="🤩" title="星星眼">🤩</button>
-        <button type="button" class="emoji-btn" data-emoji="🤪" title="搞怪">🤪</button>
-    </div>
-    <style>
-.comment-emoji-toolbar{margin:5px 0;padding:5px;background:#f5f5f5;border-radius:3px;}.comment-emoji-toolbar .emoji-btn{padding:4px 8px;margin:0 2px;border:1px solid #ddd;background:#fff;border-radius:3px;cursor:pointer;}.comment-emoji-toolbar .emoji-btn:hover{background:#f0f0f0;}
-    </style>
-    <script>
-        jQuery(document).ready(function($) {
-            initEmojiButtons();        
-            $(document).on("click", ".reply", function() {
-                setTimeout(function() {
-                    var $replyRow = $("#replyrow");
-                    if ($replyRow.find(".comment-emoji-toolbar").length === 0) {
-                        var $toolbar = $(".comment-emoji-toolbar").first().clone();
-                        $replyRow.find("#replycontainer").prepend($toolbar);
-                        initEmojiButtons();
-                    }
-                }, 100);
-            });        
-            function initEmojiButtons() {
-                $(".comment-emoji-toolbar .emoji-btn").off("click").on("click", function() {
-                    var emoji = $(this).data("emoji");
-                    var $textarea = $(this).closest("tr, #replyrow").find("textarea");
-                    var caretPos = $textarea[0].selectionStart;
-                    var textAreaTxt = $textarea.val();
-                    $textarea.val(textAreaTxt.substring(0, caretPos) + emoji + textAreaTxt.substring(caretPos));
-                });
-            }
-        });
-    </script>';
-}
-add_action('admin_footer', 'add_comment_emoji_buttons');
-
-function boxmoe_admin_style() {
-    echo '<style>
-		.avatar{width:60px;height:60px;}.comment-emoji-toolbar{margin-bottom:10px;}.quicktags-toolbar input[type="button"]{margin:2px !important;padding:2px 8px !important;border-radius:3px !important;border:1px solid #ddd !important;background:#f7f7f7 !important;color:#666 !important;transition:all 0.3s ease;}.quicktags-toolbar input[type="button"]:hover{background:#0073aa !important;color:#fff !important;border-color:#006799 !important;}.quicktags-toolbar input[type="button"] i{margin-right:4px;}
-    </style>';
-}
-add_action('admin_head', 'boxmoe_admin_style');
-
-function example_footer_admin () {
-	echo '<span id="footer-thankyou">感谢使用<a target="_blank" href="https://cn.wordpress.org/">WordPress</a>进行创作。Theme by <a target="_blank" href="https://www.boxmoe.com/" style="color:red;">Lolimeow</a></span> ';
-	}
-	add_filter('admin_footer_text', 'example_footer_admin');
-
-function customize_login_logo(){         
-echo '<style type="text/css">
-.login{display:flex;min-height:100vh;justify-content:center;align-items:center;background:linear-gradient(-45deg,#ee7752,#e73c7e,#23a6d5,#23d5ab);background-size:400% 400%;animation:gradient 15s ease infinite;}@keyframes gradient{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}#login{background:rgba(255,255,255,0.9);padding:40px 30px;border-radius:15px;box-shadow:0 0 20px rgba(0,0,0,0.1);width:350px;}@media (max-width:768px){#login{background:transparent;box-shadow:none;}}.login h1 a{background-image:url('.get_template_directory_uri() .'/assets/images/logo.png);width:180px;height:80px;margin:0 auto 20px;background-size:contain;background-repeat:no-repeat;background-position:center center;}.login form{background:transparent !important;padding:0 !important;border:none !important;box-shadow:none !important;}.login input[type="text"],.login input[type="password"]{border-radius:5px;border:1px solid #ddd;padding:10px;margin-bottom:15px;}.wp-core-ui .button-primary{background:#23a6d5;border:none;border-radius:5px;padding:5px 20px;height:auto;transition:all 0.3s ease;}.wp-core-ui .button-primary:hover{background:#1e8ab0;}.language-switcher{display:none;}
-</style>';   
-}  
-add_action('login_head', 'customize_login_logo'); 	
-
-function boxmoe_admin_favicon(){
-    $src = get_boxmoe('boxmoe_favicon_src');
-    if(!$src){
-        $src = boxmoe_theme_url().'/assets/images/favicon.ico';
+    // 检查是否是登录、注册或密码重置页面
+    if (strpos($_SERVER['REQUEST_URI'], 'wp-login.php') !== false || strpos($_SERVER['REQUEST_URI'], 'wp-register.php') !== false) {
+        return;
     }
-    echo '<link rel="icon" href="'.esc_url($src).'" type="image/x-icon">';
-}
-add_action('admin_head', 'boxmoe_admin_favicon', 1);
-add_action('login_head', 'boxmoe_admin_favicon', 1);
-
-function boxmoe_admin_logo_sync_favicon(){
-    $src = get_boxmoe('boxmoe_favicon_src');
-    if(!$src){
-        $src = boxmoe_theme_url().'/assets/images/favicon.ico';
+    // 检查是否已经是首页，避免循环
+    if ($_SERVER['REQUEST_URI'] == '/' || $_SERVER['REQUEST_URI'] == home_url()) {
+        return;
     }
-    echo '<style>#wpadminbar #wp-admin-bar-wp-logo > .ab-item .ab-icon:before{content:"" !important}#wpadminbar #wp-admin-bar-wp-logo > .ab-item .ab-icon{background-image:url(' . esc_url($src) . ') !important;background-size:contain !important;background-repeat:no-repeat !important;width:20px !important;height:20px !important;top:2px !important}</style>';
-}
-add_action('admin_head', 'boxmoe_admin_logo_sync_favicon', 11);
-
-function boxmoe_admin_scrollbar_style(){
-    echo '<style>
-    *::-webkit-scrollbar{height:10px;width:10px}
-    *::-webkit-scrollbar-track{border-radius:5px;background-color:#DFE9EB}
-    *::-webkit-scrollbar-thumb{border-radius:10px;background:linear-gradient(180deg,#F472B6,#FB923C,#22D3EE);background-clip:padding-box;border:2px solid transparent}
-    *{scrollbar-color:#F472B6 #DFE9EB;scrollbar-width:auto}
-    @media (prefers-color-scheme: dark){
-      *::-webkit-scrollbar-track{background-color:#2b2b2b}
-      *::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#7C3AED,#60A5FA,#F472B6);background-clip:padding-box;border:2px solid transparent}
-      *{scrollbar-color:#7C3AED #2b2b2b}
+    // 检查用户是否已登录
+    if (!is_user_logged_in()) {
+        return;
     }
-    </style>';
+    // 检查用户是否有管理权限，只有非管理员才需要重定向
+    if (!current_user_can('manage_options') && '/wp-admin/admin-ajax.php' != $_SERVER['PHP_SELF']) {
+        wp_redirect(home_url());
+        exit;
+    }
 }
-add_action('admin_head', 'boxmoe_admin_scrollbar_style', 20);
-add_action('login_head', 'boxmoe_admin_scrollbar_style', 20);
+add_action('admin_menu', 'boxmoe_restrict_admin_access');
 
-// 👤 后台个人资料自定义头像字段
+// 🖼️ 自定义头像字段
 function boxmoe_admin_user_avatar_field($user) {
-    wp_nonce_field('boxmoe_admin_avatar_nonce', 'boxmoe_admin_avatar_nonce_field'); // ⬅️ 保存时校验安全性
-    $current = get_user_meta($user->ID, 'user_avatar', true); // ⬅️ 当前已设置的自定义头像地址
-    $preview = $current ? esc_url($current) : esc_url(boxmoe_get_avatar_url($user->ID, 96)); // ⬅️ 优先自定义头像，否则使用统一策略的头像
-    $default = esc_url(boxmoe_default_avatar_url()); // ⬅️ 主题默认头像地址
-    echo '<h2>自定义头像</h2>';
-    echo '<table class="form-table"><tr><th><label for="boxmoe_user_avatar">头像</label></th><td>';
-    echo '<img id="boxmoe-user-avatar-preview" src="' . $preview . '" data-default="' . $default . '" class="avatar" alt="avatar" style="width:96px;height:96px;border-radius:50%;object-fit:cover;" />'; // ⬅️ 头像预览
-    echo '<input type="hidden" name="boxmoe_user_avatar" id="boxmoe-user-avatar" value="' . esc_attr($current) . '" />'; // ⬅️ 隐藏字段保存 URL
-    echo '<p class="description">支持媒体库选择或上传图片，建议正方形 96×96 以上</p>';
-    echo '<p><button type="button" class="button" id="boxmoe-upload-avatar">选择或上传头像</button> '; // ⬅️ 打开媒体库选择
-    echo '<button type="button" class="button" id="boxmoe-remove-avatar">移除自定义头像</button> ';
-    echo '<button type="button" class="button" id="boxmoe-reset-avatar">重置为默认头像</button></p>'; // ⬅️ 设置为主题默认头像
-    echo '</td></tr></table>';
-
-    echo '<script>jQuery(function($){
-        var frame;
-        $("#boxmoe-upload-avatar").on("click", function(e){
-            e.preventDefault();
-            if(frame){ frame.open(); return; }
-            frame = wp.media({ title: "选择或上传头像", button: { text: "使用此图片" }, multiple: false });
-            frame.on("select", function(){
-                var attachment = frame.state().get("selection").first().toJSON();
-                $("#boxmoe-user-avatar").val(attachment.url); // ⬅️ 写入选中图片 URL
-                $("#boxmoe-user-avatar-preview").attr("src", attachment.url); // ⬅️ 更新预览
-            });
-            frame.open();
-        });
-        $("#boxmoe-remove-avatar").on("click", function(){
-            $("#boxmoe-user-avatar").val(""); // ⬅️ 清空自定义头像 URL
-            var fallback = $("#boxmoe-user-avatar-preview").data("default");
-            $("#boxmoe-user-avatar-preview").attr("src", fallback); // ⬅️ 恢复为默认预览
-        });
-        $("#boxmoe-reset-avatar").on("click", function(){
-            var def = $("#boxmoe-user-avatar-preview").data("default");
-            $("#boxmoe-user-avatar").val(def); // ⬅️ 直接设置为主题默认头像 URL
-            $("#boxmoe-user-avatar-preview").attr("src", def); // ⬅️ 预览更新为默认
-        });
-    });</script>'; // ⬅️ 绑定媒体选择与移除逻辑
+    ?>
+    <h2>用户头像设置</h2>
+    <table class="form-table">
+        <tr>
+            <th><label for="boxmoe_user_avatar">自定义头像 URL</label></th>
+            <td>
+                <input type="text" name="boxmoe_user_avatar" id="boxmoe_user_avatar" value="<?php echo esc_attr(get_user_meta($user->ID, 'user_avatar', true)); ?>" class="regular-text" />
+                <button id="boxmoe_upload_avatar_btn" class="button">上传头像</button>
+                <p class="description">请输入头像图片地址或点击上传🎉</p>
+                <script>
+                jQuery(document).ready(function($){
+                    $('#boxmoe_upload_avatar_btn').click(function(e) {
+                        e.preventDefault();
+                        var image = wp.media({ 
+                            title: '上传头像',
+                            multiple: false
+                        }).open().on('select', function(e){
+                            var uploaded_image = image.state().get('selection').first();
+                            var image_url = uploaded_image.toJSON().url;
+                            $('#boxmoe_user_avatar').val(image_url);
+                        });
+                    });
+                });
+                </script>
+            </td>
+        </tr>
+    </table>
+    <?php
+    wp_nonce_field('boxmoe_admin_avatar_nonce', 'boxmoe_admin_avatar_nonce_field');
 }
-add_action('show_user_profile', 'boxmoe_admin_user_avatar_field'); // ⬅️ 自己的资料页显示
-add_action('edit_user_profile', 'boxmoe_admin_user_avatar_field'); // ⬅️ 管理员编辑其他用户时显示
+add_action('show_user_profile', 'boxmoe_admin_user_avatar_field');
+add_action('edit_user_profile', 'boxmoe_admin_user_avatar_field');
 
-// 🛡️ 后台个人资料保存自定义头像
-function boxmoe_admin_user_avatar_save($user_id){
-    if (!current_user_can('edit_user', $user_id)) { return; } // ⬅️ 权限校验
+function boxmoe_admin_user_avatar_save($user_id) {
+    if (!current_user_can('edit_user', $user_id)) { return false; }
     if (!isset($_POST['boxmoe_admin_avatar_nonce_field']) || !wp_verify_nonce($_POST['boxmoe_admin_avatar_nonce_field'], 'boxmoe_admin_avatar_nonce')) { return; } // ⬅️ nonce 校验
     $url = isset($_POST['boxmoe_user_avatar']) ? esc_url_raw($_POST['boxmoe_user_avatar']) : '';
     if ($url) {
@@ -296,6 +157,258 @@ function boxmoe_admin_user_avatar_save($user_id){
 add_action('personal_options_update', 'boxmoe_admin_user_avatar_save'); // ⬅️ 保存自己的资料
 add_action('edit_user_profile_update', 'boxmoe_admin_user_avatar_save'); // ⬅️ 管理员保存他人资料
 
+// 🆔 后台显示自定义用户ID
+function boxmoe_admin_user_custom_uid_field($user) {
+    $custom_uid = '';
+    // 判断是否为用户对象（编辑模式）
+    if (is_object($user) && isset($user->ID)) {
+        $custom_uid = get_user_meta($user->ID, 'custom_uid', true);
+        if (empty($custom_uid)) {
+            $custom_uid = $user->ID;
+        }
+    }
+    ?>
+    <h2>用户ID设置</h2>
+    <table class="form-table">
+        <tr>
+            <th><label for="custom_uid">用户ID (UID)</label></th>
+            <td>
+                <input type="text" name="custom_uid" id="custom_uid" value="<?php echo esc_attr($custom_uid); ?>" class="regular-text" />
+                <p class="description">请输入自定义用户ID 👤<?php if (!is_object($user)) echo ' (留空则自动生成)'; ?></p>
+            </td>
+        </tr>
+    </table>
+    <?php
+}
+add_action('show_user_profile', 'boxmoe_admin_user_custom_uid_field'); // ⬅️ 自己的资料页显示UID
+add_action('edit_user_profile', 'boxmoe_admin_user_custom_uid_field'); // ⬅️ 管理员编辑其他用户时显示UID
+add_action('user_new_form', 'boxmoe_admin_user_custom_uid_field'); // ⬅️ 新增用户时显示UID
+
+// 💾 保存新用户的自定义ID
+function boxmoe_save_new_user_custom_uid($user_id) {
+    if ( isset( $_POST['custom_uid'] ) ) {
+        $custom_uid = sanitize_text_field( $_POST['custom_uid'] );
+        if ( ! empty( $custom_uid ) ) {
+            // 查重
+            $users = get_users(array(
+                'meta_key' => 'custom_uid',
+                'meta_value' => $custom_uid,
+                'exclude' => array($user_id),
+                'number' => 1,
+                'fields' => 'ID'
+            ));
+
+            // 检查系统ID
+            $system_user = get_user_by('ID', $custom_uid);
+
+            if (empty($users) && (!$system_user || $system_user->ID == $user_id)) {
+                 update_user_meta($user_id, 'custom_uid', $custom_uid);
+            }
+        } else {
+             // 如果没填，则自动生成
+             if (function_exists('boxmoe_generate_custom_uid')) {
+                 $custom_uid = boxmoe_generate_custom_uid();
+                 update_user_meta($user_id, 'custom_uid', $custom_uid);
+             }
+        }
+    } elseif (isset($_POST['action']) && $_POST['action'] === 'createuser') {
+         // 后台添加用户但未提交custom_uid字段（理论上不会发生，除非被禁用）
+         if (function_exists('boxmoe_generate_custom_uid')) {
+             $custom_uid = boxmoe_generate_custom_uid();
+             update_user_meta($user_id, 'custom_uid', $custom_uid);
+         }
+    }
+}
+add_action('user_register', 'boxmoe_save_new_user_custom_uid'); // ⬅️ 新用户注册保存UID
+
+// 🆔 验证后台自定义用户ID (用于抛出错误提示)
+function boxmoe_admin_user_custom_uid_validate($errors, $update, $user) {
+    if (isset($_POST['custom_uid'])) {
+        $custom_uid = sanitize_text_field($_POST['custom_uid']);
+        $user_id = isset($user->ID) ? $user->ID : 0;
+        
+        $current_uid = get_user_meta($user_id, 'custom_uid', true);
+        if ($custom_uid == $current_uid) {
+            return;
+        }
+
+        if (empty($custom_uid)) {
+            // 如果留空且是新增用户，将在 save 钩子中自动生成，这里不报错
+            // 如果是编辑用户且留空，意味着什么？删除？
+            // 之前的逻辑是 save 中 empty 则 return (不更新)，即保持原样?
+            // 不，save 中如果 empty，确实 return 了。
+            // 但如果用户想删除UID呢？之前的逻辑不支持删除。
+            return;
+        }
+
+        // 查重
+        $users = get_users(array(
+            'meta_key' => 'custom_uid',
+            'meta_value' => $custom_uid,
+            'exclude' => array($user_id),
+            'number' => 1,
+            'fields' => 'ID'
+        ));
+
+        // 检查系统ID
+        $system_user = get_user_by('ID', $custom_uid);
+
+        if (!empty($users) || ($system_user && $system_user->ID != $user_id)) {
+            $errors->add('custom_uid_error', '<strong>错误</strong>：该用户ID已存在，请更换其他ID😩');
+        }
+    }
+}
+add_action('user_profile_update_errors', 'boxmoe_admin_user_custom_uid_validate', 10, 3); // ⬅️ 验证UID冲突
+
+// 💾 保存后台自定义用户ID
+function boxmoe_admin_user_custom_uid_save($user_id) {
+    if (!current_user_can('edit_user', $user_id)) {
+        return false;
+    }
+    
+    if (isset($_POST['custom_uid'])) {
+        $custom_uid = sanitize_text_field($_POST['custom_uid']);
+        $current_uid = get_user_meta($user_id, 'custom_uid', true);
+        
+        if ($custom_uid == $current_uid) {
+            return;
+        }
+
+        if (empty($custom_uid)) {
+            return; 
+        }
+
+        $users = get_users(array(
+            'meta_key' => 'custom_uid',
+            'meta_value' => $custom_uid,
+            'exclude' => array($user_id),
+            'number' => 1,
+            'fields' => 'ID'
+        ));
+
+        // 检查系统ID
+        $system_user = get_user_by('ID', $custom_uid);
+
+        if (!empty($users) || ($system_user && $system_user->ID != $user_id)) {
+            return;
+        }
+
+        update_user_meta($user_id, 'custom_uid', $custom_uid); // ⬅️ 更新UID
+    }
+}
+add_action('personal_options_update', 'boxmoe_admin_user_custom_uid_save'); // ⬅️ 保存自己的UID
+add_action('edit_user_profile_update', 'boxmoe_admin_user_custom_uid_save'); // ⬅️ 管理员保存他人UID
+
+// 🎨 后台错误提示弹窗化 (JS注入)
+function boxmoe_admin_error_modal_script() {
+    ?>
+    <style>
+        .boxmoe-admin-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(2px);
+        }
+        .boxmoe-admin-modal {
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            animation: boxmoeScaleIn 0.3s ease;
+        }
+        .boxmoe-admin-modal h3 {
+            margin-top: 0;
+            color: #ff4d4f;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        .boxmoe-admin-modal-content {
+            font-size: 15px;
+            color: #555;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        .boxmoe-admin-modal-content p {
+            margin: 5px 0;
+        }
+        .boxmoe-admin-modal-btn {
+            background: #1890ff;
+            color: #fff;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .boxmoe-admin-modal-btn:hover {
+            background: #40a9ff;
+            transform: translateY(-2px);
+        }
+        @keyframes boxmoeScaleIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+    <script>
+    jQuery(document).ready(function($) {
+        // 检测特定的错误信息
+        var $errorNotice = $('.notice-error, .error');
+        if ($errorNotice.length > 0) {
+            var errorHtml = $errorNotice.html();
+            // 检查是否包含我们定义的关键词
+            if (errorHtml && errorHtml.indexOf('该用户ID已存在') !== -1) {
+                // 隐藏原生提示
+                $errorNotice.hide();
+                
+                var countdown = 3;
+                
+                // 处理错误信息内容，支持多行
+                var contentHtml = $errorNotice.html();
+                // 移除 "错误：" 前缀 (包括 strong 标签包裹的)
+                contentHtml = contentHtml.replace(/<strong>错误<\/strong>：/g, '').replace(/错误：/g, '');
+                
+                // 创建弹窗
+                var modalHtml = `
+                    <div class="boxmoe-admin-modal-overlay">
+                        <div class="boxmoe-admin-modal">
+                            <h3>⚠️ 操作失败</h3>
+                            <div class="boxmoe-admin-modal-content">${contentHtml}</div>
+                            <button class="boxmoe-admin-modal-btn" onclick="jQuery('.boxmoe-admin-modal-overlay').remove()">我知道了 (<span id="boxmoe-modal-countdown">${countdown}</span>s)</button>
+                        </div>
+                    </div>
+                `;
+                var $modal = $(modalHtml);
+                $('body').append($modal);
+                
+                var timer = setInterval(function() {
+                    countdown--;
+                    $('#boxmoe-modal-countdown').text(countdown);
+                    if (countdown <= 0) {
+                        clearInterval(timer);
+                        $modal.remove();
+                    }
+                }, 1000);
+            }
+        }
+    });
+    </script>
+    <?php
+}
+add_action('admin_footer', 'boxmoe_admin_error_modal_script'); // ⬅️ 注入弹窗脚本
+
 // 🔗 后台加载媒体库脚本
 function boxmoe_admin_profile_enqueue($hook){
     if ($hook === 'profile.php' || $hook === 'user-edit.php') {
@@ -305,7 +418,8 @@ function boxmoe_admin_profile_enqueue($hook){
 add_action('admin_enqueue_scripts', 'boxmoe_admin_profile_enqueue');
 
 function boxmoe_admin_flat_rounded_enqueue($hook){
-    wp_enqueue_style('lolimeow-admin-flat-rounded', get_template_directory_uri() . '/assets/css/admin-flat-rounded.css', array(), '1.0');
+    wp_enqueue_style('lolimeow-admin-flat-rounded', get_template_directory_uri() . '/assets/css/admin-flat-rounded.css', array(), '1.1');
+    wp_enqueue_script('boxmoe-admin-select-ui', get_template_directory_uri() . '/assets/js/admin-select-ui.js', array('jquery'), '1.0', true);
 }
 add_action('admin_enqueue_scripts', 'boxmoe_admin_flat_rounded_enqueue');
 
@@ -357,3 +471,181 @@ function boxmoe_adminbar_new_post_newtab($wp_admin_bar){
     }
 }
 add_action('admin_bar_menu', 'boxmoe_adminbar_new_post_newtab', 100);
+
+// 🔗 文章编辑按钮新窗口打开 (Admin Bar)
+function boxmoe_adminbar_edit_post_newtab($wp_admin_bar){
+    if (!get_boxmoe('boxmoe_article_edit_target_blank')) return;
+    
+    $node = $wp_admin_bar->get_node('edit');
+    if ($node) {
+        $node->meta['target'] = '_blank';
+        $node->meta['rel'] = 'noopener noreferrer';
+        $wp_admin_bar->add_node($node);
+    }
+}
+add_action('admin_bar_menu', 'boxmoe_adminbar_edit_post_newtab', 100);
+
+// 🆔 后台用户列表显示自定义UID列
+function boxmoe_manage_users_columns($columns) {
+    $new_columns = array();
+    foreach ($columns as $key => $value) {
+        $new_columns[$key] = $value;
+        if ($key === 'username') {
+            $new_columns['custom_uid'] = '用户ID';
+        }
+    }
+    return $new_columns;
+}
+add_filter('manage_users_columns', 'boxmoe_manage_users_columns');
+
+// 🆔 后台用户列表自定义UID列内容
+function boxmoe_manage_users_custom_column($value, $column_name, $user_id) {
+    if ($column_name == 'custom_uid') {
+        $custom_uid = get_user_meta($user_id, 'custom_uid', true);
+        // 如果有自定义ID则显示，否则显示系统原始ID
+        return $custom_uid ? $custom_uid : $user_id;
+    }
+    return $value;
+}
+add_filter('manage_users_custom_column', 'boxmoe_manage_users_custom_column', 10, 3);
+
+// 📄 文章列表添加复制按钮
+function boxmoe_duplicate_post_link($actions, $post) {
+    if (current_user_can('edit_posts')) {
+        $actions['duplicate'] = '<a href="' . wp_nonce_url('admin.php?action=boxmoe_duplicate_post_as_draft&post=' . $post->ID, 'boxmoe_duplicate_nonce') . '" title="复制这篇文章" rel="permalink">复制</a>';
+    }
+    return $actions;
+}
+add_filter('post_row_actions', 'boxmoe_duplicate_post_link', 10, 2);
+add_filter('page_row_actions', 'boxmoe_duplicate_post_link', 10, 2);
+
+// 📄 处理文章复制逻辑
+function boxmoe_duplicate_post_as_draft() {
+    global $wpdb;
+    if (! ( isset( $_GET['post']) || isset( $_POST['post'])  || ( isset($_REQUEST['action']) && 'boxmoe_duplicate_post_as_draft' == $_REQUEST['action'] ) ) ) {
+        wp_die('No post to duplicate has been supplied!');
+    }
+
+    if ( !isset( $_GET['_wpnonce'] ) || !wp_verify_nonce( $_GET['_wpnonce'], 'boxmoe_duplicate_nonce' ) )
+        return;
+
+    $post_id = (isset($_GET['post']) ? absint( $_GET['post'] ) : absint( $_POST['post'] ) );
+    $post = get_post( $post_id );
+
+    $current_user = wp_get_current_user();
+    $new_post_author = $current_user->ID;
+
+    if (isset( $post ) && $post != null) {
+        $args = array(
+            'comment_status' => $post->comment_status,
+            'ping_status'    => $post->ping_status,
+            'post_author'    => $new_post_author,
+            'post_content'   => $post->post_content,
+            'post_excerpt'   => $post->post_excerpt,
+            'post_name'      => $post->post_name,
+            'post_parent'    => $post->post_parent,
+            'post_password'  => $post->post_password,
+            'post_status'    => 'draft',
+            'post_title'     => $post->post_title,
+            'post_type'      => $post->post_type,
+            'to_ping'        => $post->to_ping,
+            'menu_order'     => $post->menu_order
+        );
+
+        $new_post_id = wp_insert_post( $args );
+
+        $taxonomies = get_object_taxonomies($post->post_type);
+        foreach ($taxonomies as $taxonomy) {
+            $post_terms = wp_get_object_terms($post_id, $taxonomy, array('fields' => 'slugs'));
+            wp_set_object_terms($new_post_id, $post_terms, $taxonomy, false);
+        }
+
+        $post_meta_infos = $wpdb->get_results("SELECT meta_key, meta_value FROM $wpdb->postmeta WHERE post_id=$post_id");
+        if (count($post_meta_infos)!=0) {
+            $sql_query = "INSERT INTO $wpdb->postmeta (post_id, meta_key, meta_value) ";
+            $sql_query_sel = array();
+            foreach ($post_meta_infos as $meta_info) {
+                $meta_key = $meta_info->meta_key;
+                if( $meta_key == '_wp_old_slug' ) continue;
+                $meta_value = addslashes($meta_info->meta_value);
+                $sql_query_sel[]= "SELECT $new_post_id, '$meta_key', '$meta_value'";
+            }
+            if (!empty($sql_query_sel)) {
+                 $sql_query.= implode(" UNION ALL ", $sql_query_sel);
+                 $wpdb->query($sql_query);
+            }
+        }
+
+        wp_redirect( admin_url( 'post.php?action=edit&post=' . $new_post_id ) );
+        exit;
+    } else {
+        wp_die('Post creation failed, could not find original post: ' . $post_id);
+    }
+}
+add_action('admin_action_boxmoe_duplicate_post_as_draft', 'boxmoe_duplicate_post_as_draft');
+
+// 📦 修改后台外观菜单中的小工具名称为页面小部件
+function boxmoe_rename_widgets_to_page_widgets() {
+    global $submenu;
+    // 找到外观菜单下的小工具子菜单并修改名称
+    if (isset($submenu['themes.php'])) {
+        foreach ($submenu['themes.php'] as $key => $item) {
+            if ($item[0] == '小部件' || $item[2] == 'widgets.php') {
+                $submenu['themes.php'][$key][0] = '页面小部件';
+            }
+        }
+    }
+}
+add_action('admin_menu', 'boxmoe_rename_widgets_to_page_widgets', 999);
+
+// 📦 修改后台菜单标签中的小工具名称
+function boxmoe_rename_widgets_label($translated_text, $text, $domain) {
+    if ($text == '小部件' && $domain == 'default') {
+        return '页面小部件';
+    }
+    return $translated_text;
+}
+add_filter('gettext', 'boxmoe_rename_widgets_label', 10, 3);
+add_filter('ngettext', 'boxmoe_rename_widgets_label', 10, 3);
+
+// 🎨 允许在主题设置描述中使用span标签
+function boxmoe_allow_span_tags_in_options($allowedtags) {
+    $allowedtags['span'] = array(
+        'class' => array(),
+        'style' => array()
+    );
+    return $allowedtags;
+}
+add_filter('wp_kses_allowed_html', 'boxmoe_allow_span_tags_in_options');
+
+// 🆔 后台分类列表添加分类ID列
+function boxmoe_manage_categories_columns($columns) {
+    $columns['cat_id'] = '分类ID';
+    return $columns;
+}
+add_filter('manage_edit-category_columns', 'boxmoe_manage_categories_columns');
+
+// 🆔 后台分类列表显示分类ID
+function boxmoe_manage_categories_custom_column($content, $column_name, $term_id) {
+    if ($column_name == 'cat_id') {
+        return $term_id;
+    }
+    return $content;
+}
+add_filter('manage_category_custom_column', 'boxmoe_manage_categories_custom_column', 10, 3);
+
+// 📋 后台分类列表添加分类ID列到标签分类
+function boxmoe_manage_post_tag_columns($columns) {
+    $columns['tag_id'] = '标签ID';
+    return $columns;
+}
+add_filter('manage_edit-post_tag_columns', 'boxmoe_manage_post_tag_columns');
+
+// 📋 后台分类列表显示标签ID
+function boxmoe_manage_post_tag_custom_column($content, $column_name, $term_id) {
+    if ($column_name == 'tag_id') {
+        return $term_id;
+    }
+    return $content;
+}
+add_filter('manage_post_tag_custom_column', 'boxmoe_manage_post_tag_custom_column', 10, 3);

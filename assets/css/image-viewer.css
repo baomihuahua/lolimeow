@@ -12,4 +12,5 @@ body .tk-image-viewer__wrapper--fade-out{opacity:0}
 .tk-image-viewer__actions button{border:none;background:#fff;color:#111;border-radius:12px;padding:8px 12px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15);transition:transform .12s ease}
 .tk-image-viewer__actions button:hover{transform:translateY(-1px)}
 .tk-image-viewer__info{position:fixed;bottom:68px;left:50%;transform:translateX(-50%);color:#fff;font-size:14px;background:rgba(0,0,0,.35);padding:6px 10px;border-radius:12px}
-@media (max-width:768px){.tk-image-viewer__actions{gap:8px}.tk-image-viewer__info{bottom:80px}}
+@media (max-width:985px){.tk-image-viewer__actions{gap:8px}.tk-image-viewer__info{bottom:80px}}
+

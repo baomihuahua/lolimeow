@@ -3,11 +3,31 @@
 #wpadminbar .ab-item, #wpadminbar a.ab-item{color:#ffffff !important}
 #wpadminbar .ab-item:hover, #wpadminbar a.ab-item:hover{background:rgba(255,255,255,0.1) !important;color:#ffffff !important}
 
-#adminmenu, #adminmenu .wp-submenu, #adminmenuback, #adminmenuwrap{background:linear-gradient(180deg, #f093fb 0%, #f5576c 100%) !important}
-#adminmenu .wp-submenu{background:linear-gradient(180deg, #f5576c 0%, #f093fb 100%) !important}
+#adminmenuback {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+#adminmenuwrap {
+    background: linear-gradient(180deg, rgba(0, 60, 255, 0.8) 0%, rgba(144, 124, 255, 0.8) 100%) !important; /* ⬅️ 半透明霓虹渐变 */
+    backdrop-filter: blur(20px) !important; /* ⬅️ 玻璃拟态模糊 */
+    -webkit-backdrop-filter: blur(20px) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.2) !important; /* ⬅️ 玻璃质感边框 */
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1) !important; /* ⬅️ 柔和投影 */
+    border-top-right-radius: 20px !important; /* ⬅️ 右上圆角 */
+    border-bottom-right-radius: 20px !important; /* ⬅️ 右下圆角 */
+    margin-right: 10px !important; /* ⬅️ 给圆角和投影留出空间 */
+}
+#adminmenu, #adminmenu .wp-submenu{background:transparent !important}
+#adminmenu .wp-submenu {
+    background: linear-gradient(180deg, rgba(63, 94, 251, 0.95) 0%, rgba(144, 124, 255, 0.95) 100%) !important;
+    border-radius: 12px !important; /* ⬅️ 子菜单圆角 */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2) !important;
+    margin-top: 5px !important; /* ⬅️ 微调位置避免贴合过紧 */
+}
 #adminmenu a{color:#ffffff !important}
-#adminmenu li.menu-top:hover, #adminmenu li.opensub > a.menu-top, #adminmenu li.wp-has-current-submenu > a.wp-has-current-submenu{background:rgba(255,255,255,0.2) !important;color:#ffffff !important}
-#adminmenu .wp-submenu a:hover, #adminmenu .wp-submenu li.current a{color:#ffffff !important}
+#adminmenu li.menu-top:hover, #adminmenu li.opensub > a.menu-top, #adminmenu li.wp-has-current-submenu > a.wp-has-current-submenu{background:rgba(255,255,255,0.2) !important;color:#4b0082 !important}
+#adminmenu .wp-submenu a:hover, #adminmenu .wp-submenu li.current a{color:#4b0082 !important}
 
 .wrap h1, .wrap h2, .wrap h3{color:#0ea5e9}
 
@@ -23,6 +43,27 @@
 .wp-core-ui .button:hover{background:#bfdbfe !important;border-color:#93c5fd !important;color:#1e3a8a !important}
 .wp-core-ui .button-primary{border-radius:8px !important;background:#2563eb !important;border-color:#1d4ed8 !important;color:#ffffff !important}
 .wp-core-ui .button-primary:hover{background:#1d4ed8 !important;border-color:#1e40af !important}
+
+/* 🔘 页面标题旁的动作按钮 (如"写文章") */
+.wrap .page-title-action,
+.wrap .add-new-h2 {
+    border-radius: 8px !important;
+    border: 1px solid #93c5fd !important;
+    background: #e0f2fe !important;
+    color: #1e40af !important;
+    padding: 4px 12px !important;
+    font-size: 13px !important;
+    text-decoration: none !important;
+    transition: all 0.2s ease !important;
+    box-shadow: none !important;
+}
+
+.wrap .page-title-action:hover,
+.wrap .add-new-h2:hover {
+    background: #bfdbfe !important;
+    border-color: #2563eb !important;
+    color: #1e3a8a !important;
+}
 
 input[type="text"], input[type="password"], input[type="email"], input[type="url"], input[type="search"], input[type="number"], textarea, select{border-radius:8px !important;border:1px solid #93c5fd !important;box-shadow:none !important}
 input:focus, textarea:focus, select:focus{border-color:#2563eb !important;box-shadow:0 0 0 3px rgba(37,99,235,0.15) !important}
@@ -52,3 +93,359 @@ input:focus, textarea:focus, select:focus{border-color:#2563eb !important;box-sh
 .avatar{border-radius:50% !important;object-fit:cover !important}
 .user-profile-picture img{border-radius:50% !important;object-fit:cover !important}
 .profile-php .avatar, .user-edit-php .avatar{border-radius:50% !important}
+
+/* 🏷️ 列表表格扁平圆角化 */
+.wp-list-table.widefat {
+    border-radius: 12px !important;
+    border: 1px solid #93c5fd !important;
+    box-shadow: none !important;
+    overflow: hidden !important; /* ⬅️ 确保圆角不被内部内容溢出遮挡 */
+    background: #ffffff !important;
+    border-spacing: 0 !important; /* ⬅️ 修复圆角 */
+}
+
+.wp-list-table.widefat thead th,
+.wp-list-table.widefat tfoot th {
+    background: #e0f2fe !important; /* ⬅️ 浅蓝背景 */
+    color: #1e40af !important;
+    border-bottom: 1px solid #93c5fd !important;
+    font-weight: 600 !important;
+}
+
+.wp-list-table.widefat tfoot th {
+    border-top: 1px solid #93c5fd !important;
+    border-bottom: none !important;
+}
+
+.wp-list-table.widefat tbody td,
+.wp-list-table.widefat tbody th {
+    border-bottom: 1px solid #f1f5f9 !important; /* ⬅️ 极淡的分隔线 */
+}
+
+.wp-list-table.widefat tbody tr:hover {
+    background: #f0f9ff !important; /* ⬅️ 悬停浅蓝 */
+}
+
+/* 📄 分页导航扁平化 */
+.tablenav .tablenav-pages {
+    font-weight: normal !important;
+}
+
+.tablenav .tablenav-pages .pagination-links .page-numbers {
+    border-radius: 6px !important;
+    border: 1px solid #93c5fd !important;
+    background: #ffffff !important;
+    color: #1e40af !important;
+    margin-left: 2px !important;
+    padding: 4px 8px !important;
+    font-size: 13px !important;
+}
+
+.tablenav .tablenav-pages .pagination-links .page-numbers.current {
+    background: #2563eb !important;
+    border-color: #1d4ed8 !important;
+    color: #ffffff !important;
+}
+
+.tablenav .tablenav-pages .pagination-links .page-numbers:hover:not(.current) {
+    background: #bfdbfe !important;
+}
+
+/* 🖼️ 媒体库网格视图优化 */
+.media-frame-content {
+    border-radius: 0 0 12px 12px !important;
+    border: 1px solid #93c5fd !important;
+    border-top: none !important;
+}
+
+.media-frame-router {
+    border-radius: 12px 12px 0 0 !important;
+    border: 1px solid #93c5fd !important;
+    border-bottom: none !important;
+    background: #e0f2fe !important;
+}
+
+.media-frame-title {
+    border-radius: 12px 12px 0 0 !important;
+}
+
+/* 🧩 仪表盘小工具内部优化 */
+.postbox .inside {
+    background: #ffffff !important;
+    border-bottom-left-radius: 12px !important;
+    border-bottom-right-radius: 12px !important;
+}
+
+.postbox .hndle {
+    background: #f1f5f9 !important; /* ⬅️ 极淡灰标题栏 */
+    border-top-left-radius: 12px !important;
+    border-top-right-radius: 12px !important;
+}
+
+/* 🔽 下拉选择框 (Select) 扁平圆角化 - 增强权重版 */
+body select,
+.wrap select,
+.form-table select,
+.wp-core-ui select {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    
+    /* 背景图：自定义箭头 + 纯白背景色 */
+    background: #ffffff url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M5%206l5%205%205-5%202%201-7%207-7-7%202-1z%22%20fill%3D%22%231e40af%22%2F%3E%3C%2Fsvg%3E") no-repeat right 8px center !important;
+    background-size: 16px 16px !important;
+    
+    padding: 0 32px 0 12px !important; /* ⬅️ 明确内边距 */
+    border-radius: 8px !important;
+    border: 1px solid #93c5fd !important;
+    color: #1e40af !important;
+    line-height: 2 !important;
+    min-height: 36px !important;
+    height: auto !important; /* ⬅️ 防止被定高 */
+    vertical-align: middle !important;
+    max-width: 100% !important; /* ⬅️ 防止溢出 */
+}
+
+/* 悬停 */
+body select:hover,
+.wrap select:hover {
+    border-color: #3b82f6 !important;
+    background-color: #f0f9ff !important;
+}
+
+/* 聚焦 */
+body select:focus,
+.wrap select:focus {
+    border-color: #2563eb !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
+    outline: none !important;
+}
+
+/* 移除多选下拉框的默认箭头 */
+body select[multiple] {
+    background-image: none !important;
+    padding-right: 8px !important;
+    height: auto !important;
+}
+
+/* 修复部分 WP 原生样式覆盖 */
+.actions select {
+    vertical-align: middle !important;
+}
+
+/* 🎨 Boxmoe 自定义选择框 UI - 白木定制 */
+.boxmoe-select-hidden {
+    display: none !important;
+}
+
+.boxmoe-select-wrapper {
+    position: relative;
+    display: inline-block;
+    vertical-align: middle;
+    /* width: auto; */ /* ⬅️ 由 JS 动态控制或自适应 */
+}
+
+.boxmoe-select-trigger {
+    position: relative;
+    display: block;
+    padding: 0 32px 0 12px;
+    background: #ffffff;
+    border: 1px solid #93c5fd;
+    border-radius: 8px;
+    color: #1e40af;
+    line-height: 28px; /* ⬅️ 文字大小 */
+    height: 30px;      /* ⬅️ 容器高度 */
+    cursor: pointer;
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: all 0.2s ease;
+}
+
+.boxmoe-select-trigger:after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    width: 10px;
+    height: 10px;
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M5%206l5%205%205-5%202%201-7%207-7-7%202-1z%22%20fill%3D%22%231e40af%22%2F%3E%3C%2Fsvg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    transition: transform 0.2s ease;
+}
+
+.boxmoe-select-wrapper.open .boxmoe-select-trigger {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.boxmoe-select-wrapper.open .boxmoe-select-trigger:after {
+    transform: translateY(-50%) rotate(180deg);
+}
+
+.boxmoe-select-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border: 1px solid #2563eb;
+    border-top: none;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+    z-index: 9999;
+    display: none;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.boxmoe-select-wrapper.open .boxmoe-select-dropdown {
+    display: block;
+    animation: boxmoeSlideDown 0.2s ease;
+}
+
+@keyframes boxmoeSlideDown {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.boxmoe-select-dropdown ul {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.boxmoe-select-dropdown li {
+    padding: 8px 12px;
+    font-size: 13px;
+    color: #334155;
+    cursor: pointer;
+    transition: background 0.1s;
+    margin: 0 !important;
+}
+
+.boxmoe-select-dropdown li:hover {
+    background: #f0f9ff;
+    color: #1e40af;
+}
+
+.boxmoe-select-dropdown li.selected {
+    background: #e0f2fe;
+    color: #1e3a8a;
+    font-weight: 600;
+}
+
+/* 滚动条美化 */
+.boxmoe-select-dropdown::-webkit-scrollbar {
+    width: 6px;
+}
+.boxmoe-select-dropdown::-webkit-scrollbar-thumb {
+    background: #ff00ea;
+    border-radius: 3px;
+}
+.boxmoe-select-dropdown::-webkit-scrollbar-thumb:hover {
+    background: #002e6e;
+}
+
+/* ⏬ Admin Bar at Bottom */
+#wpadminbar {
+    top: auto !important;
+    bottom: 0 !important;
+    border-bottom: none !important;
+    border-top: 1px solid rgba(255,255,255,0.2) !important;
+}
+
+/* Fix body/html padding */
+html.wp-toolbar {
+    padding-top: 0 !important;
+    padding-bottom: 32px !important;
+}
+
+/* Fix admin menu position */
+#adminmenuwrap, #adminmenuback {
+    top: 0 !important;
+    bottom: 32px !important; /* Make space for admin bar at bottom */
+}
+
+/* Fix admin menu height to not overlap */
+#adminmenu {
+    margin-bottom: 32px !important;
+}
+
+/* Dropdowns opening upwards */
+#wpadminbar .ab-top-secondary .menupop .ab-sub-wrapper, 
+#wpadminbar .quicklinks .menupop .ab-sub-wrapper {
+    top: auto !important;
+    bottom: 32px !important;
+    box-shadow: 0 -4px 8px rgba(0,0,0,0.1) !important;
+}
+
+/* Responsive fixes */
+@media screen and (max-width: 782px) {
+    html.wp-toolbar {
+        padding-bottom: 46px !important;
+    }
+    #wpadminbar {
+        position: fixed !important;
+    }
+    #wpadminbar .ab-top-secondary .menupop .ab-sub-wrapper, 
+    #wpadminbar .quicklinks .menupop .ab-sub-wrapper {
+        bottom: 46px !important;
+    }
+    #adminmenuwrap, #adminmenuback {
+        bottom: 46px !important;
+    }
+}
+
+/* ⏫ 主题设置面板位置修正 */
+#optionsframework-wrap {
+    margin-top: 10px !important; /* ⬅️ 上移面板利用顶部空间 */
+}
+
+#optionsframework-submit {
+    bottom: 42px !important; /* ⬅️ 悬浮抬高 */
+    margin: 0 20px 10px 20px !important; /* ⬅️ 左右留白形成悬浮感 */
+    border-radius: 20px !important; /* ⬅️ 大圆角 */
+    background: rgba(0, 25, 245, 0.212) !important; /* ⬅️ 半透明背景 */
+    backdrop-filter: blur(5px) !important; /* ⬅️ 玻璃拟态模糊 */
+    -webkit-backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.4) !important; /* ⬅️ 玻璃质感边框 */
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1) !important; /* ⬅️ 柔和投影 */
+}
+
+@media screen and (max-width: 782px) {
+    #optionsframework-submit {
+        bottom: 56px !important;
+    }
+}
+
+/* 🌈 主题设置侧边栏同步霓虹渐变 */
+#optionsframework-wrap .set-main-menu,
+#optionsframework-wrap .nav-tab-wrapper {
+    background: linear-gradient(180deg, #4667fc 0%, #fb3fa6 100%) !important; /* ⬅️ 同步霓虹渐变背景 */
+}
+
+/* 📝 Markdown编辑器按钮适配 */
+.boxmoe-md-toolbar .md-btn {
+    border-radius: 8px !important;
+    border: 1px solid #93c5fd !important;
+    background: #e0f2fe !important;
+    color: #1e40af !important;
+    box-shadow: none !important;
+}
+.boxmoe-md-toolbar .md-btn:hover {
+    background: #bfdbfe !important;
+    border-color: #93c5fd !important;
+    color: #1e3a8a !important;
+}
+.boxmoe-md-toolbar .md-btn.active {
+    background: #2563eb !important;
+    border-color: #1d4ed8 !important;
+    color: #ffffff !important;
+}

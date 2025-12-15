@@ -30,6 +30,13 @@ $options[] = array(
         'desc' => __('若开启则开启所有文章形式支持', 'ui_boxmoe_com'),
         );
     $options[] = array(
+        'name' => __('首页文章仅显示分类', 'ui_boxmoe_com'),
+        'id' => 'boxmoe_home_article_categories',
+        'type' => "text",
+        'std' => '',
+        'desc' => __('设置后，首页只显示指定的分类内的所有文章，请输入分类ID，多个分类用<span style="display:inline-block;background-color:#ff4d4f;color:#fff;font-size:12px;padding:2px 6px;border-radius:10px;margin:0 2px;text-align:center;vertical-align:middle;line-height:1;">，</span><span style="display:inline-block;background-color:#ff4d4f;color:#fff;font-size:12px;padding:2px 6px;border-radius:10px;margin:0 2px;text-align:center;vertical-align:middle;line-height:1;">、</span><span style="display:inline-block;background-color:#ff4d4f;color:#fff;font-size:12px;padding:2px 6px;border-radius:10px;margin:0 2px;text-align:center;vertical-align:middle;line-height:1;">,</span>三个标点符号做区分，不输入则显示所有分类', 'ui_boxmoe_com'),
+        );
+    $options[] = array(
         'group' => 'start',
         'group_title' => '缩略图尺寸自定义设定',
         'name' => __('缩略图尺寸自定义开关', 'ui_boxmoe_com'),
@@ -70,6 +77,33 @@ $options[] = array(
         'std' => 'https://api.boxmoe.com/random.php?size=small',
         'desc' => __('文章缩略图随机API URL', 'ui_boxmoe_com'),
         );  
+        $options[] = array(
+            'type' => 'info',
+            'group' => 'start',
+            'group_title' => '文章页左下角看板娘设置',
+        );
+        $options[] = array(
+            'name' => __('文章卡片看板娘图片', 'ui_boxmoe_com'),
+            'id' => 'boxmoe_article_card_kanban_image',
+            'type' => 'upload',
+            'std' => get_template_directory_uri() . '/assets/images/post-list.png',
+            'desc' => __('上传文章页左下角看板娘图片，支持JPG、PNG、GIF格式，留空则不显示', 'ui_boxmoe_com') . '<br><span style="color: #17a2b8;">【建议分辨率160x75为最佳尺寸】</span>',
+        );
+        $options[] = array(
+            'name' => __('文章卡片看板娘显示范围', 'ui_boxmoe_com'),
+            'id' => 'boxmoe_article_card_kanban_scope',
+            'std' => 'all',
+            'type' => "radio",
+            'options' => array(
+                'home' => __('仅在首页生效', 'ui_boxmoe_com'),
+                'all' => __('全站生效', 'ui_boxmoe_com'),
+            ),
+            'desc' => __('设置看板娘图片的显示范围', 'ui_boxmoe_com'),
+        );
+        $options[] = array(
+            'type' => 'info',
+            'group' => 'end',
+        );
     $options[] = array(
 	    'name' => __('文章列表分页模式', 'ui_boxmoe_com'),
 	    'id' => 'boxmoe_article_paging_type',
@@ -110,7 +144,7 @@ $options[] = array(
         'std' => '',
         'desc' => __('打赏二维码-微信二维码地址', 'ui_boxmoe_com'),
         );
-    $options[] = array(    
+    $options[] = array(
         'group' => 'end',
         'name' => __('打赏二维码-支付宝', 'ui_boxmoe_com'),
         'id' => 'boxmoe_reward_qrcode_alipay',
@@ -118,3 +152,5 @@ $options[] = array(
         'std' => '',
         'desc' => __('打赏二维码-支付宝二维码地址', 'ui_boxmoe_com'),
         );
+    
+    

@@ -98,9 +98,42 @@
     state.images=imgs.map(el=>({el,src:(el.getAttribute('data-src')||el.currentSrc||el.src)}));
     state.images.forEach((it,idx)=>{
       const target=it.el;
-      const handler=(e)=>{e.preventDefault();e.stopPropagation();open(idx)};
-      target.addEventListener('click',handler);
-      const a=target.closest('a');if(a){a.addEventListener('click',handler)}
+      // 移除之前的事件监听器，避免重复绑定
+      target.removeEventListener('click', it._clickHandler);
+      const a=target.closest('a');
+      if(a){a.removeEventListener('click', it._linkClickHandler);}
+      
+      // 创建新的事件监听器
+      const handler=(e)=>{
+        // 更严格的条件检查，确保只有图片被点击时才触发
+        if(e.target.tagName !== 'IMG' && e.currentTarget.tagName !== 'A'){
+          return;
+        }
+        
+        // 检查点击目标是否是任务清单相关元素
+        if(e.target.closest('.md-task-item') || e.target.closest('.md-task-emoji') || e.target.closest('.md-task-text')){
+          return; // 如果是任务清单相关元素，不处理
+        }
+        
+        // 确保点击的是图片本身或其直接父级链接
+        const isImgClick = e.target === target;
+        const isLinkClick = a && e.currentTarget === a;
+        
+        if(isImgClick || isLinkClick){
+          e.preventDefault();
+          e.stopPropagation();
+          open(idx);
+        }
+      };
+      
+      // 保存监听器引用，以便后续移除
+      it._clickHandler = handler;
+      target.addEventListener('click', handler);
+      
+      if(a){
+        it._linkClickHandler = handler;
+        a.addEventListener('click', handler);
+      }
     });
   };
   const observeMutations=()=>{

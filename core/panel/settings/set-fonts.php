@@ -43,3 +43,13 @@ $options[] = array(
     'std'  => '',
     'desc' => __('选择后将应用为全站默认字体（需启用自定义字体）','ui_boxmoe_com')
 );
+
+// 欢迎语独立字体设置
+$options[] = array(
+    'name' => __('欢迎语独立字体','ui_boxmoe_com'),
+    'id'   => 'boxmoe_welcome_font',
+    'type' => 'select',
+    'options' => array_merge(array('default' => __('使用站点默认字体','ui_boxmoe_com')), $font_options),
+    'std'  => '',
+    'desc' => __('选择后将仅应用于Banner欢迎语（需启用自定义字体）','ui_boxmoe_com')
+);

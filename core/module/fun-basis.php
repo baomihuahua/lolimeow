@@ -10,6 +10,12 @@ if(!defined('ABSPATH')){
     exit;
 }
 
+// 🖼️ 允许SVG文件上传
+add_filter('upload_mimes', function ($mimes) {
+    $mimes['svg'] = 'image/svg+xml';
+    return $mimes;
+});
+
 // 常量定义--------------------------boxmoe.com--------------------------
 $themedata = wp_get_theme();
 $themeversion = $themedata['Version'];
@@ -34,11 +40,17 @@ function boxmoe_theme_url(){
 // 前端布局--------------------------boxmoe.com--------------------------
 function boxmoe_layout_setting(){
     $layout = get_boxmoe('boxmoe_blog_layout');
+    $article_layout = get_boxmoe('boxmoe_article_layout_style');
     if($layout){
         if($layout == 'one'){
             echo 'col-lg-10 mx-auto';
         }elseif($layout == 'two'){
-            echo 'col-lg-8';
+            // 三列文章布局时，加大主内容区域宽度
+            if($article_layout == 'three'){
+                echo 'col-lg-9';
+            }else{
+                echo 'col-lg-8';
+            }
         }
     }else{
         echo 'col-lg-10 mx-auto';
@@ -119,8 +131,13 @@ function boxmoe_body_grey(){
     }
 }
 // 欢迎语--------------------------boxmoe.com--------------------------
-function boxmoe_banner_welcome(){
-    echo get_boxmoe('boxmoe_banner_font')?:'Hello! 欢迎来到盒子萌！';
+function boxmoe_banner_welcome($return = false){
+    $text = get_boxmoe('boxmoe_banner_font');
+    $content = $text ?: 'Hello! 欢迎来到盒子萌！';
+    if ($return) {
+        return $content;
+    }
+    echo $content;
 }
 
 
@@ -220,16 +237,16 @@ function boxmoe_load_assets_footer(){?>
             </div>
           </div>
           <div class="col-lg-12 text-center mt-3 copyright">
-          <span>Copyright © <?php echo date('Y'); ?> <a href="<?php echo home_url(); ?>"><?php echo get_bloginfo('name'); ?></a> <?php echo get_boxmoe('boxmoe_footer_info','Powered by WordPress'); ?> </span>
-          <span>Theme by <a href="https://www.boxmoe.com" target="_blank">Boxmoe</a></span>
+          <span><?php echo get_boxmoe('boxmoe_footer_copyright_hidden') ? '' : 'Copyright'; ?> © <?php echo date('Y'); ?> <a href="<?php echo home_url(); ?>"><?php echo get_bloginfo('name'); ?></a> <?php echo get_boxmoe('boxmoe_footer_info','Powered by WordPress'); ?> </span>
+          <span><?php echo get_boxmoe('boxmoe_footer_theme_by_text','Theme by <a href="https://www.boxmoe.com" target="_blank">Boxmoe</a>'); ?></span>
           <?php if(get_boxmoe('boxmoe_footer_running_days_switch')): ?>
           <span class="runtime-line">
             <i class="fa fa-clock-o runtime-icon"></i>
             <span class="runtime-prefix"><?php echo get_boxmoe('boxmoe_footer_running_days_prefix','本站已在地球上苟活了'); ?></span>
-            <span id="runtime-days" class="runtime-num runtime-days">0</span> 天
-            <span id="runtime-hours" class="runtime-num runtime-hours">0</span> 时
-            <span id="runtime-minutes" class="runtime-num runtime-minutes">0</span> 分
-            <span id="runtime-seconds" class="runtime-num runtime-seconds">0</span> 秒
+            <span id="runtime-days" class="runtime-num runtime-days">0</span> <?php echo get_boxmoe('boxmoe_footer_running_days_suffix','天'); ?>
+            <span id="runtime-hours" class="runtime-num runtime-hours">0</span> <?php echo get_boxmoe('boxmoe_footer_running_days_suffix_hours','时'); ?>
+            <span id="runtime-minutes" class="runtime-num runtime-minutes">0</span> <?php echo get_boxmoe('boxmoe_footer_running_days_suffix_minutes','分'); ?>
+            <span id="runtime-seconds" class="runtime-num runtime-seconds">0</span> <?php echo get_boxmoe('boxmoe_footer_running_days_suffix_seconds','秒'); ?>
           </span>
           <?php endif; ?>
           <?php if(get_boxmoe('boxmoe_footer_dataquery_switch')): ?>
@@ -267,38 +284,66 @@ function boxmoe_nav_menu(){
     }
 }
 
-// 侧栏模块--------------------------boxmoe.com--------------------------
-if(get_boxmoe('boxmoe_blog_layout') == 'two'){
-    if (function_exists('register_sidebar')){
-        $widgets = array(
-            'site_sidebar' => __('全站侧栏展示', 'boxmoe-com'),
-            'home_sidebar' => __('首页侧栏展示', 'boxmoe-com'),
-            'post_sidebar' => __('文章页侧栏展示', 'boxmoe-com'),
-            'page_sidebar' => __('页面侧栏展示', 'boxmoe-com'),
-        );
-		$boxmoe_border='';
-		if(get_boxmoe('boxmoe_blog_border') == 'default' ){
-			$boxmoe_border='';
-			}elseif(get_boxmoe('boxmoe_blog_border') == 'border'){
-			$boxmoe_border='blog-border';
-			}elseif(get_boxmoe('boxmoe_blog_border') == 'shadow'){
-			$boxmoe_border='blog-shadow';
-            }elseif(get_boxmoe('boxmoe_blog_border') == 'lines'){
-            $boxmoe_border='blog-lines';
+// 🔗 导航菜单新窗口打开控制
+function boxmoe_nav_target_blank_filter($items, $args) {
+    if ($args->theme_location == 'boxmoe-menu' && get_boxmoe('boxmoe_nav_target_blank')) {
+        foreach ($items as $item) {
+            // 排除含有子菜单的父级项目 (通常只是 dropdown toggle)
+            if (!in_array('menu-item-has-children', $item->classes)) {
+                 $item->target = '_blank';
             }
-
-        foreach ($widgets as $key => $value) {
-            register_sidebar(array(
-                'name'          => $value,
-                'id'            => 'widget_'.$key,
-                'before_widget' => '<div class="widget '.$boxmoe_border.' %2$s">',
-                'after_widget'  => '</div>',
-                'before_title'  => '<h4 class="widget-title">',
-                'after_title'   => '</h4>'
-            ));
         }
     }
-    require_once get_template_directory() . '/core/widgets/widget-set.php';
+    return $items;
+}
+add_filter('wp_nav_menu_objects', 'boxmoe_nav_target_blank_filter', 10, 2);
+
+// 侧栏模块--------------------------boxmoe.com--------------------------
+if (function_exists('register_sidebar')){
+    // 设置边框样式
+	$boxmoe_border='';
+	if(get_boxmoe('boxmoe_blog_border') == 'default' ){
+		$boxmoe_border='';
+		}elseif(get_boxmoe('boxmoe_blog_border') == 'border'){
+		$boxmoe_border='blog-border';
+		}elseif(get_boxmoe('boxmoe_blog_border') == 'shadow'){
+		$boxmoe_border='blog-shadow';
+        }elseif(get_boxmoe('boxmoe_blog_border') == 'lines'){
+        $boxmoe_border='blog-lines';
+        }
+        // 只有双栏布局才注册其他侧边栏
+        if(get_boxmoe('boxmoe_blog_layout') == 'two'){
+            $widgets = array(
+                'site_sidebar' => __('全站侧栏展示', 'boxmoe-com'),
+                'home_sidebar' => __('首页侧栏展示', 'boxmoe-com'),
+                'post_sidebar' => __('文章页侧栏展示', 'boxmoe-com'),
+                'page_sidebar' => __('页面侧栏展示', 'boxmoe-com'),
+            );
+    
+            foreach ($widgets as $key => $value) {
+                register_sidebar(array(
+                    'name'          => $value,
+                    'id'            => 'widget_'.$key,
+                    'before_widget' => '<div class="widget '.$boxmoe_border.' %2$s">',
+                    'after_widget'  => '</div>',
+                    'before_title'  => '<h4 class="widget-title">',
+                    'after_title'   => '</h4>'
+                ));
+            }
+            require_once get_template_directory() . '/core/widgets/widget-set.php';
+        }
+    
+    // 注册底部栏小部件区域（无论布局如何都注册）
+    register_sidebar(array(
+        'name'          => __('底部栏展示', 'boxmoe-com'),
+        'id'            => 'widget_footer_widgets',
+        'before_widget' => '<div class="widget '.$boxmoe_border.' %2$s">',
+        'after_widget'  => '</div>',
+        'before_title'  => '<h4 class="widget-title">',
+        'after_title'   => '</h4>'
+    ));
+
+    
 }
 
 

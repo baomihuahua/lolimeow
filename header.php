@@ -2,6 +2,8 @@
 /**
  * @link https://www.boxmoe.com
  * @package lolimeow
+ * @author 专收爆米花
+ * @author 白木 <https://gl.baimu.live/864> (二次创作)
  */
 //boxmoe.com===安全设置=阻止直接访问主题文件
 if(!defined('ABSPATH')){echo'Look your sister';exit;}?>
@@ -16,6 +18,13 @@ if(!defined('ABSPATH')){echo'Look your sister';exit;}?>
     <?php boxmoe_description(); ?>
     <?php ob_start();wp_head();$wp_head_output = ob_get_clean();echo preg_replace('/\n/', "\n    ", trim($wp_head_output))."\n    ";?>
     <?php if (get_boxmoe('boxmoe_banner_height_switch')){ boxmoe_banner_height_load(); }?>
+    <?php 
+    // 🖼️ 自定义背景装饰图
+    $bg_image = get_boxmoe('boxmoe_background_image');
+    if (!empty($bg_image)) {
+        echo '<style>.body-background:after,.body-background:before {background-image: url("'.esc_url($bg_image).'") !important;}</style>';
+    }
+    ?>
 </head>
   <body>
   <?php if(get_boxmoe('boxmoe_page_loading_switch')): ?>  
@@ -74,11 +83,13 @@ if(!defined('ABSPATH')){echo'Look your sister';exit;}?>
           <a class="navbar-brand mx-auto" href="<?php echo home_url(); ?>">
             <?php boxmoe_logo(); ?></a>
           <div class="d-flex d-lg-none align-items-center">
-            <form class="mobile-search-form" role="search" method="get" action="<?php echo home_url( '/' ) ?>"  >
-              <input type="search" class="mobile-search-input" placeholder="搜索..." aria-label="Search" name="s" value="<?php echo get_search_query(); ?>">
-              <button type="submit" class="mobile-search-btn">
-                <i class="fa fa-search"></i>
-              </button>
+            <form class="mobile-search-form search-form" role="search" method="get" action="<?php echo home_url( '/' ) ?>"  >
+              <div class="search-wrap">
+                <input type="search" class="search-input mobile-search-input" placeholder="搜索..." aria-label="Search" name="s" value="<?php echo get_search_query(); ?>">
+                <button type="submit" class="search-submit mobile-search-btn">
+                  <i class="fa fa-search"></i>
+                </button>
+              </div>
             </form>
             <button class="mobile-user-btn ms-2" type="button">
               <i class="fa fa-user"></i>
@@ -249,7 +260,10 @@ if(!defined('ABSPATH')){echo'Look your sister';exit;}?>
       <div class="boxmoe_header_banner_img">
         <img src="<?php  boxmoe_banner_image(); ?>" alt="boxmoe_header_banner_img">
         <div class="site-main">
-          <h2 class="text-gradient"><?php echo boxmoe_banner_welcome(); ?></h2>
+          <?php $welcome_text = boxmoe_banner_welcome(true); 
+          if($welcome_text): ?>
+          <h2 class="boxmoe-typing-animation" data-text="<?php echo esc_attr($welcome_text); ?>"></h2>
+          <?php endif; ?>
           <?php echo boxmoe_banner_hitokoto(); ?>
         </div>
       </div>

@@ -41,7 +41,7 @@ body {background:#fff;}
 #optionsframework .mini .controls select,#optionsframework .section .mini .controls {width:140px;min-width:140px;}
 #optionsframework .controls input.of-input.mini {max-width:25%;}
 #optionsframework .controls input.of-input.small {max-width:50%;}
-#optionsframework .mini .explain {max-width:74%;}
+/* #optionsframework .mini .explain {max-width:74%;} */
 #optionsframework .section-editor .explain {max-width:98%;float:none;margin-bottom:5px;}
 #optionsframework .screenshot {margin-top:3px;}
 #optionsframework .screenshot img {background:#fafafa;border:1px solid #ddd;border-style:solid;border-width:1px;float:left;max-width:80px;margin-bottom:10px;}
@@ -279,3 +279,67 @@ input[type="text"],input[type="password"],input[type="date"],input[type="datetim
 .form-error{margin-top:8px;color:#d63638;font-size:12px}
 .of-input.error{border-color:#d63638}
 .disabled{opacity:.6;cursor:not-allowed}
+
+/* Custom Board Floating Label Styles */
+.custom-board-input-group {
+    position: relative;
+    margin-bottom: 8px;
+    width: 100%;
+}
+
+.custom-board-input-group input.custom-board-name {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box;
+    height: 40px !important;
+    padding: 0 10px !important;
+    margin: 0 !important;
+    line-height: 1.2 !important;
+    background-color: #fff !important;
+}
+
+.custom-board-floating-label {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    color: #999;
+    font-size: 13px;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    line-height: 20px;
+    z-index: 1;
+}
+
+.custom-board-floating-label::before {
+    content: attr(data-normal);
+}
+
+.custom-board-input-group input.custom-board-name:focus ~ .custom-board-floating-label,
+.custom-board-input-group input.custom-board-name:not(:placeholder-shown) ~ .custom-board-floating-label {
+    top: -8px;
+    left: 8px;
+    font-size: 12px;
+    color: #2271b1;
+    background-color: #fff;
+    padding: 0 4px;
+    line-height: 1;
+}
+
+.custom-board-input-group input.custom-board-name:focus ~ .custom-board-floating-label::before,
+.custom-board-input-group input.custom-board-name:not(:placeholder-shown) ~ .custom-board-floating-label::before {
+    content: attr(data-active);
+}
+
+/* 首页文章分类筛选分隔符样式 */
+.category-separator {
+    display: inline-block;
+    background-color: #ff4d4f;
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 10px;
+    margin: 0 2px;
+    text-align: center;
+    vertical-align: middle;
+    line-height: 1;
+}

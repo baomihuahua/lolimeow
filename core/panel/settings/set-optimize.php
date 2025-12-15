@@ -21,7 +21,7 @@ $options[] = array(
         'name' => __('关闭古腾堡编辑器', 'ui_boxmoe_com'),
         'id' => 'boxmoe_gutenberg_switch',
         'type' => "checkbox",
-        'std' => false,
+        'std' => true,
         'desc' => __('若开启则关闭古腾堡编辑器', 'ui_boxmoe_com'),
         );
     $options[] = array(
