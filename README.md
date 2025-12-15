@@ -1,28 +1,33 @@
+# 🌟 欢迎使用 Lolimeow Wordpress主题 - Shiroki二创版
 
+## 🎨 基于Lolimeow 主题的二次开发与优化：
 
-**欢迎使用 Lolimeow Wordpress主题**
-<br>版本已于2025年2月20日进行迭代发布 V13.Beta版本
+[![开发笔记](https://img.shields.io/badge/开发笔记-查看详情-blue)](https://gl.baimu.live/864 "后端UI美化，前端优化，添加了一些小功能")
 
-**版本进行了重构：**
-<br>前端UI 和 后代代码都进行了优化，特别的后端的代码进行了标准化迭代，这是为了以后BOXMOE的主题都可以无缝切换
+## 🔗 主题官网链接：
 
-**主题官网链接：**
-<br>[点击查看](https://www.boxmoe.com/468.html "点击查看")
+[![主题官网](https://img.shields.io/badge/主题官网-点击查看-green)](https://www.boxmoe.com/468.html "点击查看")
 
-<br>本次迭代的内容比较多，具体在博客体验前端，第一次增加了暗黑模式 并3模切换；
+## 📦 合作伙伴
 
-<br>会员中心UI也进行了迭代；
+---
 
-<br>前端图片也添加了懒加载；
-<br>
-<br>
-**2/21更新**
-<br>
-<br>1.V13.01 添加登录可见短代码 \core\module\fun-shortcode.php 可单独替换文件
-<br>2.V13.01 优化注册邮件通知 \core\module\fun-msg.php 、\core\module\fun-user.php可单独替换文件
-<br>3.V13.01 删除多余无用文件 \page\page-erphpdown-user.php 可单独删除文件
-<br>
-**V13.02**
-<br>添加侧栏搜索框 \core\widgets\widget-set.php  \core\widgets\widget-search.php
-**V13.03-V13.1**
-<br>修复文章形式开关问题、错别字、优化短代码、添加经典编辑器表情包、添加仪表盘评论回复表情包、添加评论内容安全防护输出、优化UI、优化注册/登录页面体验，其他bug；
+### ☁️ 云服务器
+
+| 信息 | 内容 |
+|------|------|
+| **头像** | ![雨云服务器](https://app.rainyun.com/favicon.ico "雨云服务器") |
+| **描述** | 云服务器、网站搭建、游戏云、对象存储、裸金属物理机 |
+| **链接** | [访问雨云服务器](https://www.rainyun.com/MzY2Mjgz_ "访问雨云服务器") |
+
+---
+
+## 📝 说明
+
+本主题基于 Lolimeow 进行二次开发，主要进行了后端UI美化、前端优化和功能增强。
+
+如果您有任何问题或建议，欢迎随时反馈！
+
+---
+
+⭐️ 感谢您的使用与支持！
