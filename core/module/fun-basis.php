@@ -145,7 +145,10 @@ function boxmoe_load_assets_header(){
         'posts_per_page' => get_option('posts_per_page'),
         'nonce' =>wp_create_nonce('boxmoe_ajax_nonce'),
         'running_days' => get_boxmoe('boxmoe_footer_running_days_time')?:'2025-01-01',
-        'hitokoto' => get_boxmoe('boxmoe_banner_hitokoto_text')?:'a'
+        'hitokoto' => get_boxmoe('boxmoe_banner_hitokoto_text')?:'a',
+        'hitokoto_load_method' => get_boxmoe('boxmoe_hitokoto_load_method')?:'idle',
+        'hitokoto_fallback_switch' => get_boxmoe('boxmoe_hitokoto_fallback_switch') ? 'true' : 'false',
+        'hitokoto_fallback_text' => get_boxmoe('boxmoe_hitokoto_fallback_text')?:'生活不止眼前的代码，还有诗和远方'
     ));
 }
 add_action('wp_enqueue_scripts', 'boxmoe_load_assets_header');

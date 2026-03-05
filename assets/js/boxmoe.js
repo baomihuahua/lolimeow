@@ -385,15 +385,56 @@ function initTagColors() {
 function initHitokoto() {
     if (!document.getElementById('hitokoto')) return;
     const themeScript = document.getElementById('theme-script-js-extra');
-    const hitokotoParam = themeScript ? 
-        JSON.parse(themeScript.textContent.match(/ajax_object\s*=\s*({[^}]+})/)[1]).hitokoto : 
-        'a';
-    fetch(`https://v1.hitokoto.cn/?c=${hitokotoParam}`)
-        .then(response => response.json())
-        .then(data => {
-            const hitokotoEl = document.getElementById('hitokoto');
-            hitokotoEl && (hitokotoEl.textContent = data.hitokoto);
-        })
+    if (!themeScript) return;
+    
+    const config = JSON.parse(themeScript.textContent.match(/ajax_object\s*=\s*({[^}]+})/)[1]);
+    const hitokotoParam = config.hitokoto || 'a';
+    const loadMethod = config.hitokoto_load_method || 'idle';
+    const fallbackSwitch = config.hitokoto_fallback_switch === 'true';
+    const fallbackText = config.hitokoto_fallback_text || '生活不止眼前的代码，还有诗和远方';
+    
+    const fetchHitokoto = () => {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 5000);
+        
+        fetch(`https://v1.hitokoto.cn/?c=${hitokotoParam}`, { signal: controller.signal })
+            .then(response => {
+                clearTimeout(timeoutId);
+                return response.json();
+            })
+            .then(data => {
+                const hitokotoEl = document.getElementById('hitokoto');
+                if (hitokotoEl && data.hitokoto) {
+                    hitokotoEl.textContent = data.hitokoto;
+                } else if (fallbackSwitch) {
+                    showFallback();
+                }
+            })
+            .catch(() => {
+                if (fallbackSwitch) {
+                    showFallback();
+                }
+            });
+    };
+    
+    const showFallback = () => {
+        const hitokotoEl = document.getElementById('hitokoto');
+        if (hitokotoEl) {
+            hitokotoEl.textContent = fallbackText;
+        }
+    };
+    
+    if (loadMethod === 'idle' && 'requestIdleCallback' in window) {
+        requestIdleCallback(fetchHitokoto, { timeout: 2000 });
+    } else if (loadMethod === 'load') {
+        if (document.readyState === 'complete') {
+            fetchHitokoto();
+        } else {
+            window.addEventListener('load', fetchHitokoto);
+        }
+    } else {
+        setTimeout(fetchHitokoto, 100);
+    }
 }
 
 // 点赞功能初始化
