@@ -111,6 +111,15 @@ jQuery(document).ready(function() {
 
 	if (jQuery('#hitokoto_on:checked').val() !== undefined) {
 		jQuery('#section-hitokoto_text').show();
+	}
+	jQuery('#boxmoe_banner_hitokoto_switch').click(function() {
+  		jQuery('#boxmoe_banner_hitokoto_text-controls, #boxmoe_hitokoto_load_method-controls, #boxmoe_hitokoto_fallback_switch-controls, #boxmoe_hitokoto_fallback_text-controls').closest('.boxmoe_group_opened').fadeToggle(400);
+	});
+
+	if (jQuery('#boxmoe_banner_hitokoto_switch:checked').val() !== undefined) {
+		jQuery('#boxmoe_banner_hitokoto_text-controls, #boxmoe_hitokoto_load_method-controls, #boxmoe_hitokoto_fallback_switch-controls, #boxmoe_hitokoto_fallback_text-controls').closest('.boxmoe_group_opened').show();
+	} else {
+		jQuery('#boxmoe_banner_hitokoto_text-controls, #boxmoe_hitokoto_load_method-controls, #boxmoe_hitokoto_fallback_switch-controls, #boxmoe_hitokoto_fallback_text-controls').closest('.boxmoe_group_opened').hide();
 	}	
 	
 	

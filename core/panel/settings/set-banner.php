@@ -44,11 +44,35 @@ $options[] = array(
 			'k' => __('哲学', 'ui_boxmoe_com'),
 		);
     $options[] = array(
-        'group' => 'end',
 		'name' => __('选择一言句子类型', 'ui_boxmoe_com'),
 		'id' => 'boxmoe_banner_hitokoto_text',
 		'type' => 'select',
 		'options' => $hitokoto_array);
+    $hitokoto_load_array = array(
+        'idle' => __('空闲时加载 (推荐)', 'ui_boxmoe_com'),
+        'load' => __('页面加载完成后加载', 'ui_boxmoe_com'),
+        );
+    $options[] = array(
+        'name' => __('一言加载方式', 'ui_boxmoe_com'),
+        'desc' => __('空闲时加载不阻塞页面渲染，页面加载完成后加载确保资源加载完毕', 'ui_boxmoe_com'),
+        'id' => 'boxmoe_hitokoto_load_method',
+        'std' => 'idle',
+        'type' => 'select',
+        'options' => $hitokoto_load_array);
+    $options[] = array(
+        'name' => __('启用加载失败备用文案', 'ui_boxmoe_com'),
+        'desc' => __('一言API加载失败或超时时显示备用文案', 'ui_boxmoe_com'),
+        'id' => 'boxmoe_hitokoto_fallback_switch',
+        'type' => "checkbox",
+        'std' => true,
+        );
+    $options[] = array(
+        'group' => 'end',
+        'name' => __('备用文案内容', 'ui_boxmoe_com'),
+        'desc' => __('加载失败时显示的文字', 'ui_boxmoe_com'),
+        'id' => 'boxmoe_hitokoto_fallback_text',
+        'std' => '生活不止眼前的代码，还有诗和远方',
+        'type' => 'text');
     $options[] = array(
         'group' => 'start',
 		'group_title' => '自定义banner高度开关',
